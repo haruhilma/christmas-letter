@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pohon Natal Biner Raksasa — Pertunjukan Cahaya 3D</title>
+    <title>Selamat NataL Semua - Semoga Damai dan Sejahtera Menyertai Kita Semua</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
@@ -18,7 +21,8 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             height: 100%;
             overflow: hidden;
@@ -164,11 +168,13 @@
                 font-size: 13px;
                 padding: 5px 12px;
             }
+
             .skip-intro-btn {
                 bottom: 20px;
                 right: 16px;
                 padding: 8px 15px;
             }
+
             .replay-btn {
                 bottom: 22px;
                 padding: 9px 20px;
@@ -177,6 +183,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <!-- Indikator Nama Mode Otomatis -->
@@ -193,7 +200,8 @@
 
     <!-- Satu Tombol Kaca Minimalis Hanya di Layar Outro -->
     <button type="button" class="replay-btn" id="btnReplay" aria-label="Putar Ulang Kartu Ucapan">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
             <polyline points="1 4 1 10 7 10"></polyline>
             <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
         </svg>
@@ -392,7 +400,7 @@
                         }
                     }
                     if (this.ctx && this.ctx.state === 'suspended') {
-                        this.ctx.resume().catch(function () {});
+                        this.ctx.resume().catch(function () { });
                     }
                 } catch (err) {
                     // Abaikan jika browser membatasi sebelum interaksi pertama
@@ -1840,4 +1848,5 @@
         })();
     </script>
 </body>
+
 </html>
