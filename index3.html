@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Selamat NataL Semua - Semoga Damai dan Sejahtera Menyertai Kita Semua</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #02050e;
+            font-family: 'Inter', sans-serif;
+            color: #f8fafc;
+        }
+
+        #treeCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        /* Indikator Halus Mode Pertunjukan di Sudut Kiri Atas */
+        .mode-watermark {
+            position: fixed;
+            top: 18px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 14px;
+            background: rgba(6, 12, 26, 0.42);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 14.5px;
+            letter-spacing: 0.03em;
+            color: rgba(241, 245, 249, 0.88);
+            pointer-events: none;
+            z-index: 15;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .mode-watermark.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mode-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #fbbf24;
+            box-shadow: 0 0 8px #fbbf24;
+            transition: background 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        /* Tombol Lewati Intro (Muncul sementara saat layar Intro diketuk) */
+        .skip-intro-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 26px;
+            padding: 9px 18px;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(253, 230, 138, 0.32);
+            border-radius: 999px;
+            color: #fde68a;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            z-index: 30;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.25s ease;
+        }
+
+        .skip-intro-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .skip-intro-btn:hover {
+            background: rgba(251, 191, 36, 0.22);
+            border-color: rgba(253, 230, 138, 0.6);
+        }
+
+        /* Tombol Putar Ulang Kaca Minimalis (Hanya tampil saat Outro selesai muncul) */
+        .replay-btn {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: rgba(15, 23, 42, 0.56);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(253, 230, 138, 0.34);
+            border-radius: 999px;
+            color: #fde68a;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            z-index: 25;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.8s ease, background 0.25s ease;
+        }
+
+        .replay-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .replay-btn:hover {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: rgba(253, 230, 138, 0.65);
+            color: #ffffff;
+        }
+
+        .replay-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Tampilan Adaptif Khusus Layar HP / Mobile */
+        @media (max-width: 768px) {
+            .mode-watermark {
+                top: 12px;
+                left: 12px;
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+
+            .skip-intro-btn {
+                bottom: 20px;
+                right: 16px;
+                padding: 8px 15px;
+            }
+
+            .replay-btn {
+                bottom: 22px;
+                padding: 9px 20px;
+                font-size: 12.5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Indikator Nama Mode Otomatis -->
+    <div class="mode-watermark" id="modeWatermark">
+        <span class="mode-dot" id="modeDot"></span>
+        <span id="modeTitle">Lilin &amp; Bintang Malam</span>
+    </div>
+
+    <!-- Tombol Lewati Intro (Muncul sementara saat layar Intro diketuk) -->
+    <button type="button" class="skip-intro-btn" id="btnSkipIntro">Lewati Intro &rarr;</button>
+
+    <!-- Kanvas Pertunjukan 3D -->
+    <canvas id="treeCanvas"></canvas>
+
+    <!-- Satu Tombol Kaca Minimalis Hanya di Layar Outro -->
+    <button type="button" class="replay-btn" id="btnReplay" aria-label="Putar Ulang Kartu Ucapan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Putar Ulang</span>
+    </button>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /**
+             * ============================================================================
+             * POHON NATAL BINER RAKSASA — KARTU UCAPAN 3D SUPER CLEAN & OTOMATIS
+             * ============================================================================
+             */
+
+            const canvas = document.getElementById('treeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: false });
+            if (!ctx) return;
+
+            // Referensi Elemen UI Minimalis
+            const modeWatermark = document.getElementById('modeWatermark');
+            const modeDot = document.getElementById('modeDot');
+            const modeTitle = document.getElementById('modeTitle');
+            const btnSkipIntro = document.getElementById('btnSkipIntro');
+            const btnReplay = document.getElementById('btnReplay');
+
+            // Profil Layar & Deteksi Perangkat (PC/Laptop vs HP/Portrait)
+            let width = Math.max(320, window.innerWidth || 1024);
+            let height = Math.max(400, window.innerHeight || 768);
+            let isMobile = width <= 768 || height > width * 1.15;
+            let dpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
+
+            // Konfigurasi Intro 10.5 Detik (2.0s fade-in, 6.5s tampil penuh, 2.0s fade-out)
+            const INTRO_CONFIG = {
+                lines: [
+                    "Di malam kudus yang penuh syukur ini, semoga terang kasih Natal menyapa setiap hati...",
+                    "Saat bintang malam bersinar tenang, kiranya damai dan sukacita memenuhi hari-hari kita."
+                ],
+                duration: 10.5,
+                fadeIn: 2.0,
+                fadeOut: 2.0
+            };
+
+            // Konfigurasi Outro Penutup Tanpa Digit Biner
+            const OUTRO_CONFIG = {
+                title: "Damai & Sukacita Natal",
+                message: "Semoga damai, kasih, dan terang Natal senantiasa menyertai langkahmu sepanjang tahun yang baru."
+            };
+
+            // 5 Variasi Mode Pertunjukan Otomatis
+            const SHOW_MODES = [
+                { name: "Lilin & Bintang Malam", color: "#fbbf24" },
+                { name: "Gelombang Aurora Biner", color: "#2dd4bf" },
+                { name: "Hujan Data & Dekripsi", color: "#38bdf8" },
+                { name: "Spiral Kosmik 3D", color: "#c084fc" },
+                { name: "Simfoni Kilau Natal", color: "#fb7185" }
+            ];
+
+            // 5 Kalimat Ucapan Natal Puitis
+            const POETIC_WISHES = [
+                "Semoga damai malam kudus menyelimuti setiap langkah dan menghangatkan setiap doa.",
+                "Cahaya kasih telah lahir—membawa harapan baru, sukacita, dan kedamaian bagi dunia.",
+                "Di balik gemerlap bintang dan deret cahaya, semoga kehangatan keluarga selalu menyertai.",
+                "Biarlah damai sejahtera Natal tinggal di hati hari ini, esok, dan sepanjang tahun yang baru.",
+                "Setiap kilau cahaya adalah doa terbaik untuk kebahagiaan, kesehatan, dan cinta kasih."
+            ];
+
+            // State Terpusat
+            const state = {
+                phase: 'INTRO_WORDS', // 'INTRO_WORDS' | 'CAMERA_REVEAL' | 'MAIN_SHOW' | 'OUTRO_TRANSITION' | 'OUTRO'
+                phaseElapsed: 0,
+                time: 0,
+                rotationAngle: 0,
+                isTabVisible: true,
+                skipBtnTimer: null,
+
+                modeIndex: 0,
+                modeTimer: 0,
+                modeDuration: 4.6,
+
+                camera: {
+                    yOffset: 45,
+                    distance: 270,
+                    pitch: -0.52,
+                    roll: 0,
+                    revealProgress: 0,
+                    outroFade: 0
+                },
+
+                pointer: { x: -9999, y: -9999, active: false },
+                shockwaves: [],
+                sparkles: [],
+                shootingStars: [],
+
+                wishIndex: 0,
+                mainGreeting: {
+                    text: "SELAMAT NATAL",
+                    chars: [],
+                    elapsed: 0
+                },
+                subGreeting: {
+                    text: POETIC_WISHES[0],
+                    chars: [],
+                    elapsed: 0
+                }
+            };
+
+            // Koleksi Node & Partikel
+            let treeNodes = [];
+            let starNodes = [];
+            let starCenterY = 476;
+            let bgStars = [];
+            let binarySnow = [];
+            let snowFloor = [];
+            let bokehParticles = [];
+
+            // Cache Sprite Pendaran Cahaya Offscreen (60 FPS Optimal di HP)
+            const glowSprites = {};
+
+            function createGlowSprite(key, colorInner, colorOuter, size) {
+                const safeSize = Math.max(16, Math.floor(size));
+                const c = document.createElement('canvas');
+                c.width = safeSize;
+                c.height = safeSize;
+                const gctx = c.getContext('2d');
+                if (!gctx) return;
+
+                const half = safeSize / 2;
+                const grad = gctx.createRadialGradient(half, half, 1, half, half, half);
+                grad.addColorStop(0, colorInner);
+                grad.addColorStop(0.45, colorOuter);
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                gctx.fillStyle = grad;
+                gctx.fillRect(0, 0, safeSize, safeSize);
+                glowSprites[key] = c;
+            }
+
+            function initGlowSprites() {
+                createGlowSprite('gold', 'rgba(255, 251, 235, 0.92)', 'rgba(251, 191, 36, 0.34)', 64);
+                createGlowSprite('ruby', 'rgba(255, 228, 230, 0.92)', 'rgba(244, 63, 94, 0.35)', 56);
+                createGlowSprite('sapphire', 'rgba(224, 242, 254, 0.92)', 'rgba(56, 189, 248, 0.35)', 56);
+                createGlowSprite('emerald', 'rgba(209, 250, 229, 0.92)', 'rgba(16, 185, 129, 0.35)', 56);
+                createGlowSprite('silver', 'rgba(255, 255, 255, 0.92)', 'rgba(148, 163, 184, 0.32)', 56);
+            }
+
+            // ============================================================================
+            // KOTAK MUSIK NATAL WEB AUDIO API (AUTOPLAY + FALLBACK SENTUHAN CERDAS)
+            // ============================================================================
+            function ChristmasMusicBox() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.isPlaying = false;
+                this.wantsAutoplay = false;
+                this.timerId = null;
+                this.fadeInterval = null;
+                this.sessionToken = 0;
+                this.step = 0;
+
+                // Melodi Medley Lembut: "Silent Night" (Malam Kudus) & "We Wish You a Merry Christmas"
+                this.melody = [
+                    // Silent Night (Malam Kudus)
+                    { f: 392.00, d: 1.1 }, { f: 440.00, d: 0.35 }, { f: 392.00, d: 0.7 }, { f: 329.63, d: 2.0 },
+                    { f: 392.00, d: 1.1 }, { f: 440.00, d: 0.35 }, { f: 392.00, d: 0.7 }, { f: 329.63, d: 2.0 },
+                    { f: 587.33, d: 1.3 }, { f: 587.33, d: 0.65 }, { f: 493.88, d: 2.0 },
+                    { f: 523.25, d: 1.3 }, { f: 523.25, d: 0.65 }, { f: 392.00, d: 2.0 },
+                    { f: 440.00, d: 1.3 }, { f: 440.00, d: 0.65 }, { f: 523.25, d: 1.0 }, { f: 493.88, d: 0.35 }, { f: 440.00, d: 0.65 },
+                    { f: 392.00, d: 1.1 }, { f: 440.00, d: 0.35 }, { f: 392.00, d: 0.7 }, { f: 329.63, d: 2.0 },
+                    { f: 587.33, d: 1.3 }, { f: 587.33, d: 0.65 }, { f: 659.25, d: 1.0 }, { f: 587.33, d: 0.35 }, { f: 493.88, d: 0.65 },
+                    { f: 523.25, d: 1.8 }, { f: 659.25, d: 1.8 },
+                    { f: 523.25, d: 1.0 }, { f: 392.00, d: 0.35 }, { f: 329.63, d: 0.65 }, { f: 392.00, d: 1.0 }, { f: 349.23, d: 0.35 }, { f: 293.66, d: 0.65 },
+                    { f: 261.63, d: 2.4 },
+                    // Jeda singkat lalu We Wish You a Merry Christmas
+                    { f: 0, d: 0.6 },
+                    { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 349.23, d: 0.3 }, { f: 392.00, d: 0.3 }, { f: 349.23, d: 0.3 }, { f: 329.63, d: 0.3 },
+                    { f: 293.66, d: 0.6 }, { f: 293.66, d: 0.6 }, { f: 293.66, d: 0.6 },
+                    { f: 392.00, d: 0.6 }, { f: 392.00, d: 0.3 }, { f: 440.00, d: 0.3 }, { f: 392.00, d: 0.3 }, { f: 349.23, d: 0.3 },
+                    { f: 329.63, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 261.63, d: 0.6 },
+                    { f: 440.00, d: 0.6 }, { f: 440.00, d: 0.3 }, { f: 493.88, d: 0.3 }, { f: 440.00, d: 0.3 }, { f: 392.00, d: 0.3 },
+                    { f: 349.23, d: 0.6 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 },
+                    { f: 293.66, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 329.63, d: 0.6 },
+                    { f: 349.23, d: 1.8 }, { f: 0, d: 0.8 }
+                ];
+            }
+
+            ChristmasMusicBox.prototype.unlockContext = function () {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) {
+                            this.ctx = new AudioCtx();
+                            this.masterGain = this.ctx.createGain();
+                            this.masterGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+                            this.masterGain.connect(this.ctx.destination);
+                        }
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume().catch(function () { });
+                    }
+                } catch (err) {
+                    // Abaikan jika browser membatasi sebelum interaksi pertama
+                }
+            };
+
+            ChristmasMusicBox.prototype.fadeMasterVolume = function (targetVol, durationSec) {
+                if (!this.ctx || !this.masterGain) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    this.masterGain.gain.cancelScheduledValues(now);
+                    this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+                    this.masterGain.gain.exponentialRampToValueAtTime(Math.max(0.0001, targetVol), now + durationSec);
+                } catch (err) {
+                    // Penanganan aman
+                }
+            };
+
+            ChristmasMusicBox.prototype.playNote = function (freq, durSec) {
+                if (!this.ctx || !this.masterGain || !this.isPlaying || freq <= 0) return;
+                if (this.ctx.state !== 'running') return;
+
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc1 = this.ctx.createOscillator();
+                    const osc2 = this.ctx.createOscillator();
+                    const noteGain = this.ctx.createGain();
+                    const overtoneGain = this.ctx.createGain();
+
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(freq, now);
+
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(freq * 2, now);
+                    overtoneGain.gain.setValueAtTime(0.065, now);
+
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.linearRampToValueAtTime(0.11, now + 0.035);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0008, now + durSec * 1.48);
+
+                    osc1.connect(noteGain);
+                    osc2.connect(overtoneGain);
+                    overtoneGain.connect(noteGain);
+                    noteGain.connect(this.masterGain);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + durSec * 1.55);
+                    osc2.stop(now + durSec * 1.55);
+                } catch (err) {
+                    // Penanganan aman
+                }
+            };
+
+            ChristmasMusicBox.prototype.scheduleNext = function (token) {
+                if (!this.isPlaying || token !== this.sessionToken) return;
+                const self = this;
+                const note = this.melody[this.step % this.melody.length];
+                const dur = note.d * 0.76;
+
+                // Jika AudioContext berhasil berjalan, pastikan volume naik lembut
+                if (this.ctx && this.ctx.state === 'running') {
+                    this.playNote(note.f, dur);
+                }
+
+                this.step++;
+                this.timerId = setTimeout(function () {
+                    self.scheduleNext(token);
+                }, dur * 1000);
+            };
+
+            ChristmasMusicBox.prototype.startAutoMusic = function (resetStep) {
+                this.wantsAutoplay = true;
+                this.unlockContext();
+
+                if (resetStep) {
+                    this.step = 0;
+                }
+
+                if (!this.isPlaying) {
+                    this.isPlaying = true;
+                    this.sessionToken++;
+                    if (this.timerId) {
+                        clearTimeout(this.timerId);
+                        this.timerId = null;
+                    }
+                    this.scheduleNext(this.sessionToken);
+                }
+
+                // Efek fade-in volume lembut saat mulai
+                this.fadeMasterVolume(0.95, 2.2);
+            };
+
+            ChristmasMusicBox.prototype.softenForOutro = function () {
+                if (this.isPlaying) {
+                    this.fadeMasterVolume(0.32, 2.5);
+                }
+            };
+
+            ChristmasMusicBox.prototype.stopAll = function () {
+                this.wantsAutoplay = false;
+                this.isPlaying = false;
+                this.sessionToken++;
+                if (this.timerId) {
+                    clearTimeout(this.timerId);
+                    this.timerId = null;
+                }
+                this.fadeMasterVolume(0.0001, 0.4);
+            };
+
+            const musicBox = new ChristmasMusicBox();
+
+            // Fallback cerdas autoplay browser modern: buka kunci AudioContext pada interaksi jari/klik pertama di mana saja
+            function handleGlobalGestureUnlock() {
+                musicBox.unlockContext();
+                if (musicBox.wantsAutoplay && state.phase !== 'INTRO_WORDS') {
+                    if (!musicBox.isPlaying) {
+                        musicBox.startAutoMusic(false);
+                    } else {
+                        musicBox.fadeMasterVolume(state.phase === 'OUTRO' ? 0.32 : 0.95, 1.4);
+                    }
+                }
+            }
+
+            window.addEventListener('pointerdown', handleGlobalGestureUnlock, { passive: true });
+            window.addEventListener('keydown', handleGlobalGestureUnlock, { passive: true });
+
+            // ============================================================================
+            // UTILITAS PEMBUNGKUS TEKS & DEKRIPSI UCAPAN MATRIKS BINER
+            // ============================================================================
+            function wrapTextLines(text, maxChars) {
+                const words = String(text || '').split(/\s+/).filter(Boolean);
+                const lines = [];
+                let currentLine = '';
+
+                for (let i = 0; i < words.length; i++) {
+                    const word = words[i];
+                    if (!currentLine) {
+                        currentLine = word;
+                    } else if ((currentLine + ' ' + word).length <= maxChars) {
+                        currentLine += ' ' + word;
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    }
+                }
+                if (currentLine) lines.push(currentLine);
+                return lines.length > 0 ? lines : [''];
+            }
+
+            function createDecryptionChars(text, staggerDelay) {
+                const chars = [];
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    chars.push({
+                        target: ch,
+                        current: ch === ' ' ? ' ' : (Math.random() < 0.5 ? '0' : '1'),
+                        lockTime: 0.25 + i * staggerDelay + Math.random() * 0.15,
+                        locked: ch === ' '
+                    });
+                }
+                return chars;
+            }
+
+            function triggerGreetingDecryption(newMain, newSub) {
+                if (typeof newMain === 'string') {
+                    state.mainGreeting.text = newMain;
+                    state.mainGreeting.chars = createDecryptionChars(newMain, 0.055);
+                    state.mainGreeting.elapsed = 0;
+                }
+                if (typeof newSub === 'string') {
+                    state.subGreeting.text = newSub;
+                    state.subGreeting.chars = createDecryptionChars(newSub, 0.014);
+                    state.subGreeting.elapsed = 0;
+                }
+            }
+
+            function drawGreetings(dt, alphaMult) {
+                const safeAlpha = Math.max(0, Math.min(1, alphaMult));
+                if (safeAlpha <= 0.01) return;
+
+                state.mainGreeting.elapsed += dt;
+                state.subGreeting.elapsed += dt;
+
+                let mainStr = '';
+                for (let i = 0; i < state.mainGreeting.chars.length; i++) {
+                    const c = state.mainGreeting.chars[i];
+                    if (!c.locked) {
+                        if (state.mainGreeting.elapsed >= c.lockTime) {
+                            c.locked = true;
+                            c.current = c.target;
+                        } else if (Math.random() < 0.35) {
+                            c.current = Math.random() < 0.5 ? '0' : '1';
+                        }
+                    }
+                    mainStr += c.current;
+                }
+
+                let subStr = '';
+                for (let i = 0; i < state.subGreeting.chars.length; i++) {
+                    const c = state.subGreeting.chars[i];
+                    if (!c.locked) {
+                        if (state.subGreeting.elapsed >= c.lockTime) {
+                            c.locked = true;
+                            c.current = c.target;
+                        } else if (Math.random() < 0.4) {
+                            c.current = Math.random() < 0.5 ? '0' : '1';
+                        }
+                    }
+                    subStr += c.current;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = safeAlpha;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Posisi vertikal ucapan di atas bintang puncak pohon
+                const titleY = isMobile ? Math.max(56, height * 0.10) : Math.max(54, height * 0.092);
+                const titleSize = isMobile ? Math.min(26, width * 0.068) : Math.min(Math.max(width * 0.028, 28), 40);
+
+                const gradW = Math.max(120, titleSize * 7.5);
+                const titleGrad = ctx.createLinearGradient(width * 0.5 - gradW * 0.5, titleY, width * 0.5 + gradW * 0.5, titleY);
+                titleGrad.addColorStop(0, '#fde68a');
+                titleGrad.addColorStop(0.5, '#ffffff');
+                titleGrad.addColorStop(1, '#fbbf24');
+
+                ctx.font = '700 ' + titleSize.toFixed(1) + "px 'Cinzel', serif";
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.24)';
+                ctx.fillText(mainStr, width * 0.5, titleY + 2);
+
+                ctx.fillStyle = titleGrad;
+                ctx.fillText(mainStr, width * 0.5, titleY);
+
+                // Sub-ucapan puitis di bawah judul utama
+                const subSize = isMobile ? 14.5 : Math.min(Math.max(width * 0.014, 16), 20);
+                const maxSubChars = isMobile ? Math.floor((width - 36) / 7.2) : 64;
+                const subLines = wrapTextLines(subStr, maxSubChars);
+                const subStartY = titleY + (isMobile ? 25 : 30);
+                const lineStep = subSize * 1.35;
+
+                ctx.font = 'italic 500 ' + subSize.toFixed(1) + "px 'Cormorant Garamond', serif";
+                ctx.fillStyle = 'rgba(226, 232, 240, 0.92)';
+                for (let i = 0; i < subLines.length; i++) {
+                    ctx.fillText(subLines[i], width * 0.5, subStartY + i * lineStep);
+                }
+
+                ctx.restore();
+            }
+
+            // ============================================================================
+            // PEMBANGUN GEOMETRI POHON NATAL BINER 3D & PARTIKEL ADAPTIF (PC & HP)
+            // ============================================================================
+            function buildSceneData() {
+                treeNodes = [];
+                starNodes = [];
+                bgStars = [];
+                binarySnow = [];
+                snowFloor = [];
+                bokehParticles = [];
+
+                const ornamentPalette = [
+                    { key: 'ruby', color: '#fb7185' },
+                    { key: 'gold', color: '#fde047' },
+                    { key: 'sapphire', color: '#38bdf8' },
+                    { key: 'emerald', color: '#34d399' },
+                    { key: 'silver', color: '#f8fafc' }
+                ];
+
+                // 1. Batang Pohon Biner 3D
+                const trunkRows = isMobile ? 14 : 20;
+                const trunkCols = isMobile ? 12 : 16;
+                for (let r = 0; r < trunkRows; r++) {
+                    const y = (r / trunkRows) * 58;
+                    const rad = 16 - (r / trunkRows) * 3;
+                    for (let c = 0; c < trunkCols; c++) {
+                        const angle = (c / trunkCols) * Math.PI * 2 + r * 0.25;
+                        treeNodes.push({
+                            type: 'trunk',
+                            bit: Math.random() < 0.5 ? '1' : '0',
+                            angle: angle,
+                            radius: rad,
+                            baseY: y,
+                            size: isMobile ? 8.5 : 9.5,
+                            phase: Math.random() * Math.PI * 2,
+                            flipRate: 0.004,
+                            disperseDist: 45 + Math.random() * 55
+                        });
+                    }
+                }
+
+                // 2. 13 Lapisan Dahan Cemara Organik
+                const tierCount = 13;
+                const treeBottomY = 48;
+                const treeTopY = 446;
+                const totalHeight = treeTopY - treeBottomY;
+                const maxBaseRadius = isMobile ? 148 : 168;
+
+                for (let t = 0; t < tierCount; t++) {
+                    const tierNorm = t / (tierCount - 1);
+                    const tierBaseY = treeBottomY + tierNorm * (totalHeight * 0.91);
+                    const tierHeight = (totalHeight / tierCount) * 1.55;
+                    const tierOuterR = maxBaseRadius * Math.pow(1 - tierNorm * 0.87, 0.86);
+
+                    const subLayers = isMobile ? 5 : 7;
+                    for (let sl = 0; sl < subLayers; sl++) {
+                        const slNorm = sl / subLayers;
+                        const y = tierBaseY + slNorm * tierHeight;
+                        if (y > treeTopY) continue;
+
+                        const radius = tierOuterR * (1 - slNorm * 0.68);
+                        const circumference = Math.max(24, 2 * Math.PI * radius);
+                        const densityDiv = isMobile ? 12.5 : 9.2;
+                        const count = Math.max(8, Math.floor(circumference / densityDiv));
+
+                        for (let i = 0; i < count; i++) {
+                            const angle = (i / count) * Math.PI * 2 + t * 0.55 + sl * 0.22;
+                            const branchWave = 1 + 0.14 * Math.sin(angle * (5 + (t % 3)) + t);
+                            const rFinal = radius * branchWave * (0.86 + Math.random() * 0.2);
+
+                            const isOrnament = (sl <= 2) && (i % (isMobile ? 7 : 6) === 0) && (tierNorm < 0.92);
+                            if (isOrnament) {
+                                const orn = ornamentPalette[(t + i) % ornamentPalette.length];
+                                treeNodes.push({
+                                    type: 'ornament',
+                                    bit: Math.random() < 0.5 ? '1' : '0',
+                                    angle: angle,
+                                    radius: rFinal + 3,
+                                    baseY: y - 1.5,
+                                    size: isMobile ? 11 : 12.5,
+                                    phase: Math.random() * Math.PI * 2,
+                                    flipRate: 0.008,
+                                    ornamentKey: orn.key,
+                                    ornamentColor: orn.color,
+                                    disperseDist: 80 + Math.random() * 90
+                                });
+                            } else {
+                                treeNodes.push({
+                                    type: 'foliage',
+                                    bit: Math.random() < 0.5 ? '1' : '0',
+                                    angle: angle,
+                                    radius: rFinal,
+                                    baseY: y,
+                                    size: isMobile ? 9 : 10,
+                                    phase: Math.random() * Math.PI * 2,
+                                    flipRate: 0.005 + Math.random() * 0.008,
+                                    disperseDist: 65 + Math.random() * 85
+                                });
+                            }
+                        }
+                    }
+                }
+
+                // 3. Pita Cahaya Emas Spiral Ganda
+                const ribbonSteps = isMobile ? 135 : 210;
+                for (let s = 0; s < 2; s++) {
+                    const phaseOffset = s * Math.PI;
+                    for (let i = 0; i < ribbonSteps; i++) {
+                        const p = i / ribbonSteps;
+                        const y = treeBottomY + 8 + p * (totalHeight - 14);
+                        const coneR = maxBaseRadius * Math.pow(1 - p * 0.91, 0.86) + 5;
+                        const angle = p * Math.PI * 8.5 + phaseOffset;
+
+                        treeNodes.push({
+                            type: 'ribbon',
+                            bit: i % 2 === 0 ? '1' : '0',
+                            angle: angle,
+                            radius: coneR,
+                            baseY: y,
+                            progress: p,
+                            size: isMobile ? 9.5 : 10.5,
+                            phase: p * 10,
+                            flipRate: 0.012,
+                            disperseDist: 95 + Math.random() * 70
+                        });
+                    }
+                }
+
+                // 4. Bintang Puncak 5 Sudut Bervolume 3D
+                starCenterY = treeTopY + 26;
+                const starPoints = 5;
+                const outerStarR = 23;
+                const innerStarR = 9.5;
+                const starPerimeterSteps = isMobile ? 55 : 80;
+
+                for (let i = 0; i < starPerimeterSteps; i++) {
+                    const t = (i / starPerimeterSteps) * starPoints * 2;
+                    const idx = Math.floor(t);
+                    const frac = t - idx;
+
+                    const a1 = (idx * Math.PI) / starPoints + Math.PI * 0.5;
+                    const a2 = ((idx + 1) * Math.PI) / starPoints + Math.PI * 0.5;
+                    const r1 = idx % 2 === 0 ? outerStarR : innerStarR;
+                    const r2 = (idx + 1) % 2 === 0 ? outerStarR : innerStarR;
+
+                    const x = Math.cos(a1) * r1 * (1 - frac) + Math.cos(a2) * r2 * frac;
+                    const y = Math.sin(a1) * r1 * (1 - frac) + Math.sin(a2) * r2 * frac;
+
+                    starNodes.push({
+                        x: x,
+                        y: y,
+                        z: (i % 2 === 0 ? 2.5 : -2.5),
+                        bit: i % 2 === 0 ? '1' : '0',
+                        size: isMobile ? 9.5 : 10.5,
+                        isCore: false
+                    });
+                }
+
+                const coreCount = isMobile ? 16 : 26;
+                for (let i = 0; i < coreCount; i++) {
+                    const a = (i / coreCount) * Math.PI * 2;
+                    const r = (i % 3) * 3.2;
+                    starNodes.push({
+                        x: Math.cos(a) * r,
+                        y: Math.sin(a) * r,
+                        z: ((i % 3) - 1) * 3,
+                        bit: i % 2 === 0 ? '1' : '0',
+                        size: isMobile ? 9 : 10,
+                        isCore: true
+                    });
+                }
+
+                // 5. Lantai Hamparan Salju Biner di Dasar Pohon
+                const floorCount = isMobile ? 55 : 110;
+                for (let i = 0; i < floorCount; i++) {
+                    const a = Math.random() * Math.PI * 2;
+                    const dist = 18 + Math.random() * (isMobile ? 165 : 240);
+                    snowFloor.push({
+                        offsetX: Math.cos(a) * dist,
+                        offsetY: Math.sin(a) * dist * 0.24,
+                        bit: Math.random() < 0.5 ? '0' : '1',
+                        size: 7.5 + Math.random() * 2.5,
+                        alpha: 0.14 + (1 - dist / 260) * 0.28,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                // 6. Bintang Langit Malam
+                const bgStarCount = isMobile ? 70 : 150;
+                for (let i = 0; i < bgStarCount; i++) {
+                    bgStars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height * 0.88,
+                        r: 0.6 + Math.random() * 1.2,
+                        alpha: 0.22 + Math.random() * 0.65,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                // 7. Salju Biner Jatuh Lembut (Hanya untuk fase pohon utama)
+                const snowCount = isMobile ? 38 : 85;
+                for (let i = 0; i < snowCount; i++) {
+                    binarySnow.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: 0.45 + Math.random() * 0.85,
+                        bit: Math.random() < 0.5 ? '0' : '1',
+                        size: 8.5 + Math.random() * 3.5,
+                        alpha: 0.18 + Math.random() * 0.42,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                // 8. Partikel Bokeh Cahaya Murni untuk Outro (0% Biner)
+                const bokehCount = isMobile ? 26 : 52;
+                for (let i = 0; i < bokehCount; i++) {
+                    bokehParticles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vy: -(0.2 + Math.random() * 0.45),
+                        radius: (i % 3 === 0) ? 2.1 : 1.3,
+                        alpha: 0.16 + Math.random() * 0.34,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function handleResize() {
+                width = Math.max(320, window.innerWidth || 1024);
+                height = Math.max(400, window.innerHeight || 768);
+                isMobile = width <= 768 || height > width * 1.15;
+                dpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                buildSceneData();
+            }
+
+            // ============================================================================
+            // ALUR TIGA TAHAP OTOMATIS (INTRO 10.5s -> MUSIK & POHON -> OUTRO CLEAN)
+            // ============================================================================
+            function hideSkipIntroBtn() {
+                if (state.skipBtnTimer) {
+                    clearTimeout(state.skipBtnTimer);
+                    state.skipBtnTimer = null;
+                }
+                if (btnSkipIntro) {
+                    btnSkipIntro.classList.remove('visible');
+                }
+            }
+
+            function revealSkipIntroBtnTemporarily() {
+                if (!btnSkipIntro || state.phase !== 'INTRO_WORDS') return;
+                btnSkipIntro.classList.add('visible');
+                if (state.skipBtnTimer) {
+                    clearTimeout(state.skipBtnTimer);
+                }
+                state.skipBtnTimer = setTimeout(function () {
+                    if (btnSkipIntro) btnSkipIntro.classList.remove('visible');
+                }, 3500);
+            }
+
+            function startCinematicIntro() {
+                state.phase = 'INTRO_WORDS';
+                state.phaseElapsed = 0;
+                state.camera.revealProgress = 0;
+                state.camera.outroFade = 0;
+                state.camera.yOffset = 45;
+                state.camera.distance = 270;
+                state.camera.pitch = -0.52;
+                state.camera.roll = 0;
+                state.modeIndex = 0;
+                state.modeTimer = 0;
+                state.wishIndex = 0;
+                state.mainGreeting.chars = [];
+                state.subGreeting.chars = [];
+
+                musicBox.stopAll();
+                hideSkipIntroBtn();
+
+                if (modeWatermark) modeWatermark.classList.remove('visible');
+                if (btnReplay) btnReplay.classList.remove('visible');
+            }
+
+            function enterCameraReveal() {
+                if (state.phase === 'CAMERA_REVEAL') return;
+                state.phase = 'CAMERA_REVEAL';
+                state.phaseElapsed = 0;
+                hideSkipIntroBtn();
+
+                // Otomatis menyalakan melodi kotak musik Natal begitu fase Intro selesai
+                musicBox.startAutoMusic(true);
+
+                spawnSparkleBurst(width * 0.5, height * 0.72, isMobile ? 18 : 30, 45);
+            }
+
+            function enterMainShow() {
+                if (state.phase === 'MAIN_SHOW') return;
+                state.phase = 'MAIN_SHOW';
+                state.phaseElapsed = 0;
+                state.modeTimer = 0;
+
+                const currentMode = SHOW_MODES[state.modeIndex] || SHOW_MODES[0];
+                if (modeTitle) modeTitle.textContent = currentMode.name;
+                if (modeDot) {
+                    modeDot.style.background = currentMode.color;
+                    modeDot.style.boxShadow = '0 0 8px ' + currentMode.color;
+                }
+
+                if (modeWatermark) modeWatermark.classList.add('visible');
+                if (btnReplay) btnReplay.classList.remove('visible');
+
+                if (state.mainGreeting.chars.length === 0) {
+                    triggerGreetingDecryption("SELAMAT NATAL", POETIC_WISHES[state.wishIndex]);
+                }
+            }
+
+            function enterOutroTransition() {
+                if (state.phase === 'OUTRO_TRANSITION' || state.phase === 'OUTRO') return;
+                state.phase = 'OUTRO_TRANSITION';
+                state.phaseElapsed = 0;
+                if (modeWatermark) modeWatermark.classList.remove('visible');
+                musicBox.softenForOutro();
+            }
+
+            function enterOutro() {
+                state.phase = 'OUTRO';
+                state.phaseElapsed = 0;
+                state.camera.outroFade = 1;
+                if (modeWatermark) modeWatermark.classList.remove('visible');
+                if (btnReplay) btnReplay.classList.add('visible');
+            }
+
+            function project3D(x, y, z, treeScale) {
+                const fov = isMobile ? 650 : 760;
+                const cam = state.camera;
+
+                const relY = (y - cam.yOffset) * treeScale;
+                const worldX = x * treeScale;
+                const worldZ = z * treeScale;
+
+                const cosP = Math.cos(cam.pitch);
+                const sinP = Math.sin(cam.pitch);
+                const rotY = relY * cosP - worldZ * sinP;
+                const rotZ = relY * sinP + worldZ * cosP;
+
+                const depth = cam.distance + rotZ;
+                const scale = fov / Math.max(depth, 120);
+
+                // Posisi vertikal pohon memberi ruang lapang di atas agar tidak bertabrakan dengan ucapan
+                const screenAnchorY = isMobile ? height * 0.59 : height * 0.56;
+
+                return {
+                    x: width * 0.5 + worldX * scale,
+                    y: screenAnchorY - rotY * scale,
+                    scale: scale,
+                    z: rotZ
+                };
+            }
+
+            // ============================================================================
+            // RENDER PEMBUKAAN 10.5 DETIK MURNI & OUTRO PENUTUP TANPA BINER
+            // ============================================================================
+            function renderIntroWords(dt) {
+                state.phaseElapsed += dt;
+                const dur = INTRO_CONFIG.duration;
+
+                if (state.phaseElapsed >= dur) {
+                    enterCameraReveal();
+                    return;
+                }
+
+                let alpha = 1;
+                if (state.phaseElapsed < INTRO_CONFIG.fadeIn) {
+                    alpha = state.phaseElapsed / INTRO_CONFIG.fadeIn;
+                } else if (state.phaseElapsed > dur - INTRO_CONFIG.fadeOut) {
+                    alpha = Math.max(0, (dur - state.phaseElapsed) / INTRO_CONFIG.fadeOut);
+                }
+                const smoothAlpha = alpha * alpha * (3 - 2 * alpha);
+
+                // Langit malam bersih bertabur bintang redup
+                ctx.fillStyle = '#02050e';
+                ctx.fillRect(0, 0, width, height);
+
+                for (let i = 0; i < bgStars.length; i++) {
+                    const st = bgStars[i];
+                    const tw = 0.35 + 0.65 * Math.sin(state.time * 1.7 + st.phase);
+                    ctx.fillStyle = 'rgba(226, 232, 240, ' + (st.alpha * tw * 0.55).toFixed(3) + ')';
+                    ctx.fillRect(st.x, st.y, st.r * 1.3, st.r * 1.3);
+                }
+
+                // Teks puitis 2 baris murni di tengah layar (0% angka biner, tanpa label di atasnya)
+                ctx.save();
+                ctx.globalAlpha = smoothAlpha;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                const quoteFontSize = isMobile ? 20.5 : Math.min(Math.max(width * 0.022, 24), 31);
+                const maxQuoteChars = isMobile ? Math.floor((width - 44) / 9.2) : 62;
+                const allLines = [];
+
+                for (let p = 0; p < INTRO_CONFIG.lines.length; p++) {
+                    const wrapped = wrapTextLines(INTRO_CONFIG.lines[p], maxQuoteChars);
+                    for (let w = 0; w < wrapped.length; w++) {
+                        allLines.push({
+                            text: wrapped[w],
+                            isSecondParagraph: p === 1
+                        });
+                    }
+                }
+
+                const lineStep = quoteFontSize * 1.48;
+                const totalHeightBlock = allLines.length * lineStep;
+                const startY = height * 0.47 - totalHeightBlock * 0.5 + lineStep * 0.5 + (1 - smoothAlpha) * 10;
+
+                ctx.font = 'italic 500 ' + quoteFontSize.toFixed(1) + "px 'Cormorant Garamond', serif";
+                let currentY = startY;
+
+                for (let l = 0; l < allLines.length; l++) {
+                    if (l > 0 && allLines[l].isSecondParagraph && !allLines[l - 1].isSecondParagraph) {
+                        currentY += quoteFontSize * 0.45;
+                    }
+
+                    // Efek kemunculan baris kedua sedikit lebih lembut di awal
+                    const secondDelayAlpha = allLines[l].isSecondParagraph
+                        ? Math.max(0, Math.min(1, (state.phaseElapsed - 1.1) / 1.8))
+                        : 1;
+
+                    ctx.globalAlpha = smoothAlpha * secondDelayAlpha;
+                    ctx.fillStyle = 'rgba(253, 230, 138, 0.22)';
+                    ctx.fillText(allLines[l].text, width * 0.5, currentY + 1);
+
+                    ctx.fillStyle = allLines[l].isSecondParagraph ? '#fde68a' : '#f8fafc';
+                    ctx.fillText(allLines[l].text, width * 0.5, currentY);
+
+                    currentY += lineStep;
+                }
+
+                // Garis cahaya emas halus di bawah kalimat intro
+                ctx.globalAlpha = smoothAlpha;
+                const lineHalfW = isMobile ? Math.min(95, width * 0.26) : 140;
+                const dividerY = currentY + 14;
+                const lineGrad = ctx.createLinearGradient(width * 0.5 - lineHalfW, dividerY, width * 0.5 + lineHalfW, dividerY);
+                lineGrad.addColorStop(0, 'rgba(251, 191, 36, 0)');
+                lineGrad.addColorStop(0.5, 'rgba(253, 224, 71, 0.58)');
+                lineGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.strokeStyle = lineGrad;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(width * 0.5 - lineHalfW, dividerY);
+                ctx.lineTo(width * 0.5 + lineHalfW, dividerY);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            function renderOutroOverlay(alpha) {
+                const safeAlpha = Math.max(0, Math.min(1, alpha));
+                if (safeAlpha <= 0.01) return;
+
+                ctx.save();
+                ctx.globalAlpha = safeAlpha;
+
+                // Tirai gelap malam yang menenangkan agar teks Outro terbaca sangat jernih
+                ctx.fillStyle = 'rgba(2, 5, 14, ' + (0.85 * safeAlpha).toFixed(3) + ')';
+                ctx.fillRect(0, 0, width, height);
+
+                // Pendaran cahaya emas lembut di tengah layar Outro
+                const glowRadius = Math.max(120, Math.min(width, height) * 0.48);
+                const centerGlow = ctx.createRadialGradient(
+                    width * 0.5, height * 0.46, 10,
+                    width * 0.5, height * 0.46, glowRadius
+                );
+                centerGlow.addColorStop(0, 'rgba(251, 191, 36, 0.12)');
+                centerGlow.addColorStop(0.6, 'rgba(16, 185, 129, 0.04)');
+                centerGlow.addColorStop(1, 'rgba(2, 5, 14, 0)');
+                ctx.fillStyle = centerGlow;
+                ctx.fillRect(0, 0, width, height);
+
+                // Partikel bokeh cahaya bintang lembut (0% angka biner)
+                for (let i = 0; i < bokehParticles.length; i++) {
+                    const p = bokehParticles[i];
+                    p.y += p.vy;
+                    if (p.y < -15) {
+                        p.y = height + 15;
+                        p.x = Math.random() * width;
+                    }
+                    const pulse = 0.35 + 0.65 * Math.sin(state.time * 1.8 + p.phase);
+                    ctx.fillStyle = (i % 2 === 0)
+                        ? 'rgba(253, 230, 138, ' + (p.alpha * pulse * 0.85).toFixed(3) + ')'
+                        : 'rgba(241, 245, 249, ' + (p.alpha * pulse * 0.7).toFixed(3) + ')';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                const centerY = height * 0.46;
+                const lineHalfW = isMobile ? Math.min(115, width * 0.3) : 165;
+
+                // Garis dekoratif cahaya emas atas
+                const topGrad = ctx.createLinearGradient(width * 0.5 - lineHalfW, centerY - 64, width * 0.5 + lineHalfW, centerY - 64);
+                topGrad.addColorStop(0, 'rgba(251, 191, 36, 0)');
+                topGrad.addColorStop(0.5, 'rgba(253, 224, 71, 0.82)');
+                topGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.strokeStyle = topGrad;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(width * 0.5 - lineHalfW, centerY - 64);
+                ctx.lineTo(width * 0.5 + lineHalfW, centerY - 64);
+                ctx.stroke();
+
+                // Judul Outro Emas
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const titleSize = isMobile ? 24 : Math.min(Math.max(width * 0.028, 28), 38);
+                ctx.font = '700 ' + titleSize.toFixed(1) + "px 'Cinzel', serif";
+                ctx.fillStyle = '#fde68a';
+                ctx.fillText(OUTRO_CONFIG.title, width * 0.5, centerY - 30);
+
+                // Pesan Penutup Puitis
+                const msgSize = isMobile ? 18.5 : Math.min(Math.max(width * 0.018, 20), 25);
+                const maxMsgChars = isMobile ? Math.floor((width - 48) / 8.5) : 58;
+                const msgLines = wrapTextLines(OUTRO_CONFIG.message, maxMsgChars);
+                ctx.font = 'italic 500 ' + msgSize.toFixed(1) + "px 'Cormorant Garamond', serif";
+                ctx.fillStyle = '#f8fafc';
+
+                const lineStep = msgSize * 1.44;
+                const msgStartY = centerY + 14;
+                for (let i = 0; i < msgLines.length; i++) {
+                    ctx.fillText(msgLines[i], width * 0.5, msgStartY + i * lineStep);
+                }
+
+                // Garis dekoratif cahaya emas bawah (bersih tanpa biner di bawahnya)
+                const bottomLineY = msgStartY + msgLines.length * lineStep + 18;
+                ctx.strokeStyle = topGrad;
+                ctx.beginPath();
+                ctx.moveTo(width * 0.5 - lineHalfW, bottomLineY);
+                ctx.lineTo(width * 0.5 + lineHalfW, bottomLineY);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            // ============================================================================
+            // EFEK PERCIKAN BINTANG & GELOMBANG CAHAYA
+            // ============================================================================
+            function spawnSparkleBurst(x, y, count, customHue) {
+                const maxSparkles = isMobile ? 85 : 210;
+                if (state.sparkles.length > maxSparkles) return;
+
+                const safeCount = Math.max(1, Math.floor(count || 16));
+                const palette = [45, 160, 195, 345];
+
+                for (let i = 0; i < safeCount; i++) {
+                    const angle = (Math.PI * 2 * i) / safeCount + (Math.random() - 0.5) * 0.4;
+                    const speed = 1.4 + Math.random() * 4.0;
+                    const hue = (typeof customHue === 'number') ? customHue : palette[i % palette.length];
+                    state.sparkles.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.6,
+                        life: 1.0,
+                        decay: 0.018 + Math.random() * 0.015,
+                        bit: i % 2 === 0 ? '1' : '0',
+                        size: isMobile ? 11 : 12,
+                        hue: hue
+                    });
+                }
+
+                state.shockwaves.push({
+                    x: x,
+                    y: y,
+                    radius: 10,
+                    maxRadius: isMobile ? 135 : 190,
+                    alpha: 0.7
+                });
+            }
+
+            // ============================================================================
+            // UPDATE SUDUT PANDANG KAMERA 3D DINAMIS
+            // ============================================================================
+            function updateCameraDynamics(dt) {
+                const cam = state.camera;
+
+                if (state.phase === 'CAMERA_REVEAL') {
+                    state.phaseElapsed += dt;
+                    const revealDur = 4.0;
+                    const rawT = Math.min(1, state.phaseElapsed / revealDur);
+                    const ease = rawT * rawT * rawT * (rawT * (rawT * 6 - 15) + 10);
+                    cam.revealProgress = ease;
+
+                    state.rotationAngle += dt * (1.35 * (1 - ease) + 0.26);
+
+                    cam.yOffset = 45 + ease * 190;
+                    const targetDist = isMobile ? 800 : 720;
+                    cam.distance = 270 + ease * (targetDist - 270);
+                    cam.pitch = -0.52 * (1 - ease) - 0.02 * ease;
+                    cam.roll = Math.sin(rawT * Math.PI) * 0.05;
+
+                    if (rawT >= 1) {
+                        enterMainShow();
+                    }
+                } else if (state.phase === 'MAIN_SHOW') {
+                    cam.revealProgress = 1;
+                    const baseDist = isMobile ? 800 : 720;
+                    const m = state.modeIndex;
+
+                    let targetY = 235;
+                    let targetDist = baseDist;
+                    let targetPitch = -0.02;
+                    let targetRoll = 0;
+                    let rotSpeed = 0.25;
+
+                    if (m === 0) {
+                        targetY = 235 + Math.sin(state.time * 0.5) * 6;
+                        targetDist = baseDist + Math.sin(state.time * 0.4) * 16;
+                        targetPitch = -0.02;
+                        rotSpeed = 0.22;
+                    } else if (m === 1) {
+                        targetY = 248;
+                        targetDist = baseDist - 20;
+                        targetPitch = -0.10 + Math.sin(state.time * 0.6) * 0.04;
+                        rotSpeed = 0.28;
+                    } else if (m === 2) {
+                        targetY = 232;
+                        targetDist = baseDist - 12;
+                        targetPitch = 0.04;
+                        targetRoll = Math.sin(state.time * 0.45) * 0.045;
+                        rotSpeed = 0.34;
+                    } else if (m === 3) {
+                        targetY = 238;
+                        targetDist = baseDist + 36;
+                        targetPitch = 0.13 + Math.sin(state.time * 0.5) * 0.05;
+                        rotSpeed = 0.58;
+                    } else {
+                        targetY = 260;
+                        targetDist = baseDist - 48 + Math.sin(state.time * 1.1) * 24;
+                        targetPitch = -0.13;
+                        rotSpeed = 0.32;
+                    }
+
+                    const lerpFactor = Math.min(1, dt * 1.5);
+                    cam.yOffset += (targetY - cam.yOffset) * lerpFactor;
+                    cam.distance += (targetDist - cam.distance) * lerpFactor;
+                    cam.pitch += (targetPitch - cam.pitch) * lerpFactor;
+                    cam.roll += (targetRoll - cam.roll) * lerpFactor;
+                    state.rotationAngle += dt * rotSpeed;
+                } else if (state.phase === 'OUTRO_TRANSITION') {
+                    state.phaseElapsed += dt;
+                    const transDur = 2.4;
+                    const rawT = Math.min(1, state.phaseElapsed / transDur);
+                    const ease = rawT * rawT * (3 - 2 * rawT);
+
+                    cam.outroFade = ease;
+                    cam.distance += dt * 140;
+                    cam.pitch += (-0.08 - cam.pitch) * Math.min(1, dt * 2);
+                    cam.roll *= 0.92;
+                    state.rotationAngle += dt * 0.22;
+
+                    if (rawT >= 1) {
+                        enterOutro();
+                    }
+                } else if (state.phase === 'OUTRO') {
+                    cam.outroFade = 1;
+                    state.rotationAngle += dt * 0.18;
+                }
+            }
+
+            // ============================================================================
+            // LOOP ANIMASI UTAMA (60 FPS OPTIMAL DI PC & HP)
+            // ============================================================================
+            let lastFrame = performance.now();
+
+            function animate(now) {
+                requestAnimationFrame(animate);
+
+                const rawDt = (now - lastFrame) / 1000;
+                lastFrame = now;
+                if (!state.isTabVisible) return;
+
+                const dt = Math.max(0.001, Math.min(rawDt, 0.05));
+                state.time += dt;
+
+                // Tahap 1: Intro 10.5 Detik Bersih
+                if (state.phase === 'INTRO_WORDS') {
+                    renderIntroWords(dt);
+                    return;
+                }
+
+                // Tahap 2: Pergantian 5 Mode Otomatis lalu menuju Outro Penutup
+                if (state.phase === 'MAIN_SHOW') {
+                    state.modeTimer += dt;
+                    if (state.modeTimer >= state.modeDuration) {
+                        state.modeTimer = 0;
+                        if (state.modeIndex + 1 >= SHOW_MODES.length) {
+                            enterOutroTransition();
+                        } else {
+                            state.modeIndex++;
+                            const mObj = SHOW_MODES[state.modeIndex];
+                            if (modeTitle) modeTitle.textContent = mObj.name;
+                            if (modeDot) {
+                                modeDot.style.background = mObj.color;
+                                modeDot.style.boxShadow = '0 0 8px ' + mObj.color;
+                            }
+
+                            state.wishIndex = (state.wishIndex + 1) % POETIC_WISHES.length;
+                            triggerGreetingDecryption(null, POETIC_WISHES[state.wishIndex]);
+                            spawnSparkleBurst(width * 0.5, height * 0.52, isMobile ? 14 : 24);
+                        }
+                    }
+                }
+
+                updateCameraDynamics(dt);
+
+                // 1. Latar Belakang Langit Malam
+                const skyRadius = Math.max(100, Math.max(width, height) * 0.85);
+                const skyGrad = ctx.createRadialGradient(
+                    width * 0.5, height * 0.45, 20,
+                    width * 0.5, height * 0.5, skyRadius
+                );
+                skyGrad.addColorStop(0, '#0a162e');
+                skyGrad.addColorStop(0.55, '#040917');
+                skyGrad.addColorStop(1, '#02040a');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                if (state.modeIndex === 1) {
+                    const aur = ctx.createLinearGradient(0, height * 0.12, width, height * 0.65);
+                    aur.addColorStop(0, 'rgba(16, 185, 129, 0.07)');
+                    aur.addColorStop(0.5, 'rgba(56, 189, 248, 0.09)');
+                    aur.addColorStop(1, 'rgba(168, 85, 247, 0.07)');
+                    ctx.fillStyle = aur;
+                    ctx.fillRect(0, 0, width, height);
+                }
+
+                // 2. Bintang Langit Malam & Bintang Jatuh
+                for (let i = 0; i < bgStars.length; i++) {
+                    const st = bgStars[i];
+                    const tw = 0.45 + 0.55 * Math.sin(state.time * 2.1 + st.phase);
+                    ctx.fillStyle = 'rgba(226, 232, 240, ' + (st.alpha * tw).toFixed(3) + ')';
+                    ctx.fillRect(st.x, st.y, st.r * 1.4, st.r * 1.4);
+                }
+
+                if (!isMobile && Math.random() < 0.008 && state.shootingStars.length < 2) {
+                    state.shootingStars.push({
+                        x: Math.random() * width * 0.7,
+                        y: Math.random() * height * 0.25,
+                        vx: 7 + Math.random() * 5,
+                        vy: 2.5 + Math.random() * 2,
+                        life: 1.0
+                    });
+                }
+                for (let i = state.shootingStars.length - 1; i >= 0; i--) {
+                    const ss = state.shootingStars[i];
+                    ss.x += ss.vx;
+                    ss.y += ss.vy;
+                    ss.life -= 0.025;
+                    if (ss.life <= 0) {
+                        state.shootingStars.splice(i, 1);
+                        continue;
+                    }
+                    ctx.strokeStyle = 'rgba(253, 230, 138, ' + (ss.life * 0.65).toFixed(3) + ')';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(ss.x, ss.y);
+                    ctx.lineTo(ss.x - ss.vx * 5, ss.y - ss.vy * 5);
+                    ctx.stroke();
+                }
+
+                // Terapkan kemiringan kamera sinematik (roll)
+                ctx.save();
+                if (Math.abs(state.camera.roll) > 0.0005) {
+                    ctx.translate(width * 0.5, height * 0.5);
+                    ctx.rotate(state.camera.roll);
+                    ctx.translate(-width * 0.5, -height * 0.5);
+                }
+
+                // Skala Pohon Adaptif (PC vs HP)
+                const treeScale = isMobile
+                    ? Math.min((height * 0.61) / 450, (width * 0.86) / 335)
+                    : Math.min((height * 0.66) / 450, (width * 0.82) / 395);
+
+                // Pendar Cahaya Lantai di Dasar Pohon
+                const baseProj = project3D(0, 0, 0, treeScale);
+                const floorRadius = Math.max(20, 210 * treeScale * baseProj.scale);
+                const floorGlow = ctx.createRadialGradient(
+                    baseProj.x, baseProj.y, 4,
+                    baseProj.x, baseProj.y, floorRadius
+                );
+                floorGlow.addColorStop(0, 'rgba(16, 185, 129, 0.15)');
+                floorGlow.addColorStop(0.55, 'rgba(251, 191, 36, 0.05)');
+                floorGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = floorGlow;
+                ctx.fillRect(0, baseProj.y - 100, width, 220);
+
+                // 3. Bukit Salju Biner di Dasar Pohon
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                for (let i = 0; i < snowFloor.length; i++) {
+                    const sf = snowFloor[i];
+                    const sx = baseProj.x + sf.offsetX * baseProj.scale;
+                    const sy = baseProj.y + 8 + sf.offsetY * baseProj.scale;
+                    if (sy > height + 20) continue;
+
+                    const shimmer = 0.7 + 0.3 * Math.sin(state.time * 1.5 + sf.phase);
+                    ctx.font = '400 ' + Math.max(6, sf.size * baseProj.scale).toFixed(1) + "px 'JetBrains Mono', monospace";
+                    ctx.fillStyle = 'rgba(186, 230, 253, ' + (sf.alpha * shimmer).toFixed(3) + ')';
+                    ctx.fillText(sf.bit, sx, sy);
+                }
+
+                // 4. Proyeksi & Render Pohon Natal Biner 3D
+                const renderList = [];
+                const activeMode = state.modeIndex;
+                const galaxyDisperse = (activeMode === 3) ? Math.max(0, Math.sin(state.time * 0.85)) * 0.8 : 0;
+                const beatWave = (state.time * 1.3) % 1;
+
+                for (let i = 0; i < treeNodes.length; i++) {
+                    const node = treeNodes[i];
+
+                    if (state.phase === 'CAMERA_REVEAL') {
+                        const nodeNormY = node.baseY / 460;
+                        if (nodeNormY > state.camera.revealProgress * 1.25 + 0.08) continue;
+                    }
+
+                    if (Math.random() < node.flipRate) {
+                        node.bit = node.bit === '1' ? '0' : '1';
+                    }
+
+                    const curAngle = node.angle + state.rotationAngle + galaxyDisperse * 1.35;
+                    const curRadius = node.radius + galaxyDisperse * node.disperseDist;
+                    const curY = node.baseY + Math.sin(state.time * 2 + node.phase) * (1.1 + galaxyDisperse * 12);
+
+                    const x3d = Math.cos(curAngle) * curRadius;
+                    const z3d = Math.sin(curAngle) * curRadius;
+                    const proj = project3D(x3d, curY, z3d, treeScale);
+
+                    if (proj.x < -30 || proj.x > width + 30 || proj.y < -30 || proj.y > height + 30) continue;
+
+                    let hoverBoost = 0;
+                    if (state.pointer.active) {
+                        const dx = proj.x - state.pointer.x;
+                        const dy = proj.y - state.pointer.y;
+                        const distSq = dx * dx + dy * dy;
+                        const hRad = isMobile ? 95 : 115;
+                        if (distSq < hRad * hRad) {
+                            const dist = Math.sqrt(distSq);
+                            hoverBoost = 1 - dist / hRad;
+                            proj.x += (dx / (dist + 1)) * hoverBoost * 14;
+                            proj.y += (dy / (dist + 1)) * hoverBoost * 9;
+                        }
+                    }
+
+                    for (let s = 0; s < state.shockwaves.length; s++) {
+                        const sw = state.shockwaves[s];
+                        const dist = Math.hypot(proj.x - sw.x, proj.y - sw.y);
+                        const diff = Math.abs(dist - sw.radius);
+                        if (diff < 28) {
+                            hoverBoost = Math.max(hoverBoost, (1 - diff / 28) * sw.alpha * 1.1);
+                        }
+                    }
+
+                    renderList.push({
+                        node: node,
+                        x: proj.x,
+                        y: proj.y,
+                        z: proj.z,
+                        scale: proj.scale,
+                        hoverBoost: hoverBoost,
+                        normY: node.baseY / 450
+                    });
+                }
+
+                renderList.sort(function (a, b) { return b.z - a.z; });
+
+                for (let i = 0; i < renderList.length; i++) {
+                    const item = renderList[i];
+                    const node = item.node;
+                    const depthNorm = Math.max(0.24, Math.min(1.15, (250 - item.z) / 440));
+                    let fontSize = node.size * item.scale * (1 + item.hoverBoost * 0.32);
+
+                    if (node.type === 'trunk') {
+                        const alpha = Math.min(1, 0.35 + depthNorm * 0.55 + item.hoverBoost * 0.35);
+                        ctx.font = '500 ' + Math.max(7, fontSize).toFixed(1) + "px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = 'rgba(180, 125, 78, ' + alpha.toFixed(3) + ')';
+                        ctx.fillText(node.bit, item.x, item.y);
+                    } else if (node.type === 'foliage') {
+                        const pulse = 0.74 + 0.26 * Math.sin(state.time * 2.5 + node.phase);
+                        const alpha = Math.min(1, (0.25 + depthNorm * 0.68) * pulse + item.hoverBoost * 0.45);
+                        let fillStyle = '';
+
+                        if (activeMode === 0) {
+                            const r = Math.floor(18 + item.hoverBoost * 185);
+                            const g = Math.floor(158 + depthNorm * 82 + item.hoverBoost * 25);
+                            const b = Math.floor(96 + depthNorm * 42);
+                            fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(3) + ')';
+                        } else if (activeMode === 1) {
+                            const wave = Math.sin(item.normY * 6.5 - state.time * 3.1 + node.angle * 0.45);
+                            const hue = 175 + wave * 75;
+                            const light = 48 + depthNorm * 22 + Math.max(0, wave) * 18 + item.hoverBoost * 18;
+                            fontSize *= (1 + Math.max(0, wave) * 0.16);
+                            fillStyle = 'hsla(' + hue.toFixed(0) + ', 88%, ' + light.toFixed(0) + '%, ' + alpha.toFixed(3) + ')';
+                        } else if (activeMode === 2) {
+                            const cascade = (1 - item.normY + state.time * 0.65) % 1;
+                            const hit = Math.pow(Math.max(0, 1 - Math.abs(cascade - 0.5) * 4.5), 2);
+                            const hue = 148 - hit * 98;
+                            const light = 40 + depthNorm * 24 + hit * 40 + item.hoverBoost * 18;
+                            fillStyle = 'hsla(' + hue.toFixed(0) + ', 90%, ' + light.toFixed(0) + '%, ' + Math.min(1, alpha + hit * 0.4).toFixed(3) + ')';
+                        } else if (activeMode === 3) {
+                            const hue = 148 + galaxyDisperse * 130 + item.normY * 32;
+                            const light = 46 + depthNorm * 26 + galaxyDisperse * 16;
+                            fillStyle = 'hsla(' + hue.toFixed(0) + ', 85%, ' + light.toFixed(0) + '%, ' + alpha.toFixed(3) + ')';
+                        } else {
+                            const diff = Math.abs(item.normY - beatWave);
+                            const glow = Math.max(0, 1 - diff * 7.2);
+                            const hue = glow > 0.28 ? 350 : (glow > 0.12 ? 45 : 152);
+                            const light = 44 + depthNorm * 24 + glow * 38;
+                            fontSize *= (1 + glow * 0.22);
+                            fillStyle = 'hsla(' + hue + ', 92%, ' + light.toFixed(0) + '%, ' + Math.min(1, alpha + glow * 0.35).toFixed(3) + ')';
+                        }
+
+                        ctx.font = (item.hoverBoost > 0.35 ? '700 ' : '400 ') + Math.max(7, fontSize).toFixed(1) + "px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = fillStyle;
+                        ctx.fillText(node.bit, item.x, item.y);
+                    } else if (node.type === 'ribbon') {
+                        const flow = 0.65 + 0.35 * Math.sin(node.progress * 22 - state.time * 4.2);
+                        const alpha = Math.min(1, (0.38 + depthNorm * 0.62) * flow + item.hoverBoost * 0.35);
+                        ctx.font = '700 ' + Math.max(7.5, fontSize).toFixed(1) + "px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = 'rgba(253, 224, 71, ' + alpha.toFixed(3) + ')';
+                        ctx.fillText(node.bit, item.x, item.y);
+                    } else if (node.type === 'ornament') {
+                        const twinkle = 0.55 + 0.45 * Math.sin(state.time * 3.6 + node.phase);
+                        const intensity = twinkle * (0.45 + depthNorm * 0.6) + item.hoverBoost * 0.4;
+
+                        if (depthNorm > 0.45 && intensity > 0.55) {
+                            const sprite = glowSprites[node.ornamentKey];
+                            if (sprite) {
+                                const gSize = Math.max(8, 26 * item.scale * (0.8 + twinkle * 0.4));
+                                ctx.globalAlpha = Math.min(0.85, intensity * 0.7);
+                                ctx.drawImage(sprite, item.x - gSize * 0.5, item.y - gSize * 0.5, gSize, gSize);
+                                ctx.globalAlpha = 1;
+                            }
+                        }
+
+                        ctx.font = '700 ' + Math.max(9, fontSize).toFixed(1) + "px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = intensity > 0.85 ? '#ffffff' : node.ornamentColor;
+                        ctx.fillText(node.bit, item.x, item.y);
+                    }
+                }
+
+                // 5. Bintang Puncak Biner 3D
+                const showStar = state.phase === 'MAIN_SHOW' || state.phase === 'OUTRO_TRANSITION' || state.phase === 'OUTRO' || state.camera.revealProgress > 0.78;
+                if (showStar) {
+                    const starAlpha = (state.phase === 'MAIN_SHOW' || state.phase === 'OUTRO_TRANSITION' || state.phase === 'OUTRO')
+                        ? 1
+                        : Math.max(0, Math.min(1, (state.camera.revealProgress - 0.78) / 0.22));
+                    const starProj = project3D(0, starCenterY, 0, treeScale);
+                    const starPulse = 0.88 + 0.12 * Math.sin(state.time * 3.4);
+
+                    ctx.save();
+                    ctx.globalAlpha = starAlpha;
+
+                    const haloR = Math.max(12, 80 * starProj.scale * starPulse);
+                    const starHalo = ctx.createRadialGradient(starProj.x, starProj.y, 2, starProj.x, starProj.y, haloR);
+                    starHalo.addColorStop(0, 'rgba(255, 251, 235, 0.88)');
+                    starHalo.addColorStop(0.3, 'rgba(251, 191, 36, 0.42)');
+                    starHalo.addColorStop(0.7, 'rgba(245, 158, 11, 0.1)');
+                    starHalo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                    ctx.fillStyle = starHalo;
+                    ctx.beginPath();
+                    ctx.arc(starProj.x, starProj.y, haloR, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const rayLen = 62 * starProj.scale * starPulse;
+                    ctx.fillStyle = 'rgba(255, 251, 235, 0.32)';
+                    ctx.fillRect(starProj.x - rayLen, starProj.y - 1, rayLen * 2, 2);
+                    ctx.fillRect(starProj.x - 1, starProj.y - rayLen * 0.75, 2, rayLen * 1.5);
+
+                    const starRot = state.time * 0.95;
+                    for (let i = 0; i < starNodes.length; i++) {
+                        const sn = starNodes[i];
+                        if (Math.random() < 0.025) sn.bit = sn.bit === '1' ? '0' : '1';
+
+                        const rx = sn.x * Math.cos(starRot) - sn.z * Math.sin(starRot);
+                        const rz = sn.x * Math.sin(starRot) + sn.z * Math.cos(starRot);
+                        const sp = project3D(rx, starCenterY + sn.y, rz, treeScale);
+
+                        ctx.font = '700 ' + Math.max(7, sn.size * sp.scale * starPulse).toFixed(1) + "px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = sn.isCore ? '#ffffff' : '#fef08a';
+                        ctx.fillText(sn.bit, sp.x, sp.y);
+                    }
+
+                    if (activeMode === 4 && state.phase === 'MAIN_SHOW' && Math.random() < (isMobile ? 0.025 : 0.045)) {
+                        const fx = starProj.x + (Math.random() - 0.5) * (isMobile ? 115 : 175);
+                        const fy = starProj.y + (Math.random() - 0.5) * 65 - 15;
+                        const hueChoices = [45, 160, 200, 340];
+                        spawnSparkleBurst(fx, fy, isMobile ? 12 : 18, hueChoices[Math.floor(Math.random() * hueChoices.length)]);
+                    }
+
+                    ctx.restore();
+                }
+
+                ctx.restore(); // Akhiri rotasi roll kamera
+
+                // 6. Salju Biner Jatuh Lembut (Memudar ke titik salju cahaya saat Outro)
+                const outroFade = state.camera.outroFade || 0;
+                const binarySnowAlphaMult = Math.max(0, 1 - outroFade * 1.25);
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                for (let i = 0; i < binarySnow.length; i++) {
+                    const fl = binarySnow[i];
+                    fl.y += fl.vy;
+                    fl.x += fl.vx + Math.sin(state.time * 1.2 + fl.phase) * 0.22;
+
+                    if (fl.y > height + 12) {
+                        fl.y = -12;
+                        fl.x = Math.random() * width;
+                    }
+                    if (binarySnowAlphaMult > 0.02) {
+                        ctx.font = '400 ' + fl.size.toFixed(1) + "px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = 'rgba(226, 232, 240, ' + (fl.alpha * binarySnowAlphaMult).toFixed(3) + ')';
+                        ctx.fillText(fl.bit, fl.x, fl.y);
+                    } else {
+                        ctx.fillStyle = 'rgba(226, 232, 240, ' + (fl.alpha * 0.65).toFixed(3) + ')';
+                        ctx.beginPath();
+                        ctx.arc(fl.x, fl.y, 1.3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                // 7. Update Gelombang Kejut & Percikan Bintang
+                for (let i = state.shockwaves.length - 1; i >= 0; i--) {
+                    const sw = state.shockwaves[i];
+                    sw.radius += 5.2;
+                    sw.alpha *= 0.93;
+                    if (sw.alpha < 0.02 || sw.radius > sw.maxRadius) {
+                        state.shockwaves.splice(i, 1);
+                    }
+                }
+
+                for (let i = state.sparkles.length - 1; i >= 0; i--) {
+                    const sp = state.sparkles[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vy += 0.045;
+                    sp.vx *= 0.98;
+                    sp.life -= sp.decay;
+
+                    if (sp.life <= 0) {
+                        state.sparkles.splice(i, 1);
+                        continue;
+                    }
+                    if (outroFade > 0.5) {
+                        ctx.fillStyle = 'hsla(' + sp.hue + ', 95%, 80%, ' + sp.life.toFixed(3) + ')';
+                        ctx.beginPath();
+                        ctx.arc(sp.x, sp.y, Math.max(1, sp.life * 2.2), 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.font = '700 ' + Math.max(6, sp.size * sp.life).toFixed(1) + "px 'JetBrains Mono', monospace";
+                        ctx.fillStyle = 'hsla(' + sp.hue + ', 95%, 78%, ' + sp.life.toFixed(3) + ')';
+                        ctx.fillText(sp.bit, sp.x, sp.y);
+                    }
+                }
+
+                // 8. Teks Ucapan "SELAMAT NATAL" di Atas Pohon & Lapisan Outro Penutup
+                if (state.phase === 'MAIN_SHOW') {
+                    drawGreetings(dt, 1);
+                } else if (state.phase === 'CAMERA_REVEAL' && state.camera.revealProgress > 0.72) {
+                    const greetFade = (state.camera.revealProgress - 0.72) / 0.28;
+                    if (state.mainGreeting.chars.length === 0) {
+                        triggerGreetingDecryption("SELAMAT NATAL", POETIC_WISHES[state.wishIndex]);
+                    }
+                    drawGreetings(dt, greetFade);
+                } else if (state.phase === 'OUTRO_TRANSITION') {
+                    drawGreetings(dt, Math.max(0, 1 - state.camera.outroFade * 1.4));
+                    renderOutroOverlay(state.camera.outroFade);
+                } else if (state.phase === 'OUTRO') {
+                    renderOutroOverlay(1);
+                }
+            }
+
+            // ============================================================================
+            // EVENT LISTENER INTERAKSI PENGGUNA
+            // ============================================================================
+            function updatePointer(x, y) {
+                state.pointer.x = x;
+                state.pointer.y = y;
+                state.pointer.active = true;
+            }
+
+            function handleCanvasInteraction(x, y) {
+                // Buka kunci izin AudioContext saat layar diketuk pertama kali
+                musicBox.unlockContext();
+
+                if (state.phase === 'INTRO_WORDS') {
+                    // Jika tombol Lewati Intro sudah tampil dan diketuk ulang, atau ketuk layar untuk memunculkan tombol Lewati Intro
+                    if (btnSkipIntro && btnSkipIntro.classList.contains('visible')) {
+                        enterCameraReveal();
+                    } else {
+                        revealSkipIntroBtnTemporarily();
+                    }
+                    return;
+                }
+
+                if (state.phase === 'MAIN_SHOW' && y < height * 0.24) {
+                    state.wishIndex = (state.wishIndex + 1) % POETIC_WISHES.length;
+                    triggerGreetingDecryption(null, POETIC_WISHES[state.wishIndex]);
+                    spawnSparkleBurst(x, y, isMobile ? 14 : 22, 45);
+                } else if (state.phase === 'MAIN_SHOW' || state.phase === 'CAMERA_REVEAL') {
+                    spawnSparkleBurst(x, y, isMobile ? 15 : 24);
+                }
+            }
+
+            canvas.addEventListener('mousemove', function (e) {
+                updatePointer(e.clientX, e.clientY);
+            });
+
+            canvas.addEventListener('mouseleave', function () {
+                state.pointer.active = false;
+            });
+
+            canvas.addEventListener('touchstart', function (e) {
+                if (e.touches && e.touches.length > 0) {
+                    const t = e.touches[0];
+                    updatePointer(t.clientX, t.clientY);
+                    handleCanvasInteraction(t.clientX, t.clientY);
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', function (e) {
+                if (e.touches && e.touches.length > 0) {
+                    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', function () {
+                setTimeout(function () {
+                    state.pointer.active = false;
+                }, 300);
+            });
+
+            canvas.addEventListener('click', function (e) {
+                handleCanvasInteraction(e.clientX, e.clientY);
+            });
+
+            if (btnSkipIntro) {
+                btnSkipIntro.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    musicBox.unlockContext();
+                    if (state.phase === 'INTRO_WORDS') {
+                        enterCameraReveal();
+                    }
+                });
+            }
+
+            if (btnReplay) {
+                btnReplay.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    musicBox.unlockContext();
+                    startCinematicIntro();
+                });
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                state.isTabVisible = !document.hidden;
+                if (state.isTabVisible) {
+                    lastFrame = performance.now();
+                }
+            });
+
+            // ============================================================================
+            // INISIALISASI & STARTUP AMAN
+            // ============================================================================
+            window.addEventListener('resize', handleResize);
+
+            function bootstrap() {
+                initGlowSprites();
+                handleResize();
+                startCinematicIntro();
+                lastFrame = performance.now();
+                requestAnimationFrame(animate);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootstrap);
+            } else {
+                bootstrap();
+            }
+        })();
+    </script>
+</body>
+
+</html>
