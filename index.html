@@ -7,12 +7,12 @@
     <!-- Calligraphic & Editorial Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
         /* ==========================================================================
-           BASE RESET & GPU-ACCELERATED FULLSCREEN CANVAS
+           1. BASE RESET & GPU-ACCELERATED FULLSCREEN CANVAS
            ========================================================================== */
         * {
             margin: 0;
@@ -43,12 +43,12 @@
         }
 
         /* ==========================================================================
-           3-ACT VARIED MOTION TYPOGRAPHY STAGE (100% GPU TRANSFORM + OPACITY)
+           2. 3-ACT MOTION TYPOGRAPHY STAGE
            ========================================================================== */
         .typography-stage {
             position: fixed;
             inset: 0;
-            z-index: 3;
+            z-index: 5;
             pointer-events: none;
             display: flex;
             flex-direction: column;
@@ -63,245 +63,142 @@
             top: clamp(2rem, 7.5vh, 4.8rem);
             left: 50%;
             transform: translate3d(-50%, 0, 0);
-            width: min(94vw, 780px);
-            display: flex;
+            width: min(94vw, 820px);
+            display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            visibility: hidden;
             pointer-events: none;
         }
 
         .motion-act.active {
-            opacity: 1;
-            visibility: visible;
+            display: flex;
         }
 
         /* --------------------------------------------------------------------------
-           ACT 1: MULTI-CHOREOGRAPHY INTRO
+           ACT 1: INTRO — 3 CONTRASTING TYPOGRAPHIC CHOREOGRAPHIES
            -------------------------------------------------------------------------- */
         #actIntro {
-            top: clamp(3.4rem, 13vh, 7.4rem);
+            top: clamp(3.2rem, 12.5vh, 7.2rem);
         }
 
         .intro-ornament-svg {
-            width: clamp(44px, 7vw, 62px);
-            height: clamp(44px, 7vw, 62px);
-            margin-bottom: 1rem;
-            opacity: 0;
-            transform: scale3d(0.65, 0.65, 1) rotate(-45deg);
+            width: clamp(46px, 7.5vw, 66px);
+            height: clamp(46px, 7.5vw, 66px);
+            margin-bottom: 1.05rem;
             will-change: transform, opacity;
         }
 
         .intro-star-path {
-            fill: none;
-            stroke: rgba(254, 240, 138, 0.9);
-            stroke-width: 1.5;
+            fill: rgba(254, 240, 138, 0.16);
+            stroke: rgba(254, 240, 138, 0.95);
+            stroke-width: 1.6;
             stroke-linecap: round;
             stroke-linejoin: round;
             stroke-dasharray: 220;
-            stroke-dashoffset: 220;
+            stroke-dashoffset: 0;
         }
 
         .intro-ring-path {
             fill: none;
-            stroke: rgba(255, 253, 249, 0.45);
-            stroke-width: 1;
+            stroke: rgba(255, 253, 249, 0.52);
+            stroke-width: 1.1;
             stroke-dasharray: 180;
-            stroke-dashoffset: 180;
+            stroke-dashoffset: 0;
         }
 
-        #actIntro.intro-in .intro-ornament-svg {
-            animation: ornamentSpinBloom 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-        }
-        #actIntro.intro-in .intro-star-path {
-            animation: svgStrokeDraw 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-        }
-        #actIntro.intro-in .intro-ring-path {
-            animation: svgStrokeDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+        .intro-sentence-1-wrap {
+            overflow: hidden;
+            padding: 0.25rem 0.5rem;
+            margin-bottom: 0.6rem;
         }
 
-        /* Beat 1: Per-Word Silk Curtain Rise */
-        .intro-beat-1 {
+        .intro-sentence-1 {
             font-family: 'Lora', serif;
             font-style: italic;
-            font-size: clamp(1.08rem, 2.5vw, 1.5rem);
-            color: rgba(255, 253, 249, 0.95);
-            text-shadow: 0 2px 14px rgba(69, 6, 12, 0.72);
+            font-size: clamp(1.06rem, 2.45vw, 1.46rem);
+            color: rgba(255, 253, 249, 0.96);
+            text-shadow: 0 2px 14px rgba(69, 6, 12, 0.8);
+            will-change: transform, opacity, letter-spacing;
+        }
+
+        .intro-divider {
+            width: clamp(110px, 28vw, 210px);
+            height: 1.5px;
+            margin: 0.2rem auto 1.05rem;
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.88), transparent);
+            will-change: transform, opacity;
+        }
+
+        .intro-line-2 {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.18rem, 2.8vw, 1.68rem);
+            line-height: 1.5;
+            color: #fffdf9;
+            perspective: 720px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 0.34em;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.35rem;
+            text-shadow: 0 2px 14px rgba(69, 6, 12, 0.8);
         }
 
-        .intro-b1-word {
+        .intro-hinge-word {
             display: inline-block;
-            opacity: 0;
-            transform: translate3d(0, 20px, 0) scale3d(0.94, 0.94, 1);
+            transform-origin: 50% 0%;
             will-change: transform, opacity;
         }
 
-        #actIntro.intro-in .intro-b1-word {
-            animation: silkRiseIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .intro-divider {
-            width: clamp(95px, 24vw, 180px);
-            height: 1px;
-            margin: 0.25rem auto 1rem;
-            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.75), transparent);
-            transform: scale3d(0, 1, 1);
-            opacity: 0;
-            will-change: transform, opacity;
-        }
-
-        #actIntro.intro-in .intro-divider {
-            animation: lineExpandCenter 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.6s forwards;
-        }
-
-        /* Beat 2: 9 Distinct Per-Word Kinetic Presets */
-        .intro-beat-2 {
-            font-family: 'Lora', serif;
-            font-size: clamp(1.16rem, 2.75vw, 1.65rem);
-            line-height: 1.65;
-            color: #fffdf9;
-            perspective: 750px;
+        .intro-line-3 {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.35em;
-            max-width: min(92vw, 600px);
-            text-shadow: 0 2px 14px rgba(69, 6, 12, 0.72);
+            align-items: baseline;
+            gap: 0.36em;
+            margin-top: 0.1rem;
+            text-shadow: 0 2px 16px rgba(69, 6, 12, 0.82);
         }
 
-        .intro-word {
+        .intro-pop-word {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.16rem, 2.75vw, 1.62rem);
+            color: rgba(255, 253, 249, 0.96);
             display: inline-block;
-            opacity: 0;
             will-change: transform, opacity;
         }
 
-        #actIntro.intro-in .iw-flip3d {
-            transform-origin: 50% 100%;
-            animation: wordFlipUp3D 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-pop {
-            animation: wordElasticPop 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-diag {
-            animation: wordDiagonalGlide 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-pendulum {
-            transform-origin: 50% 0%;
-            animation: wordPendulumDrop 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-wipe {
-            color: #fef9c3;
-            font-style: italic;
-            animation: wordSilkGlide 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-stretch {
-            animation: wordStretchSnap 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-swivel {
-            animation: wordSwivelY 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-skew {
-            animation: wordSkewRise 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actIntro.intro-in .iw-heartbeat {
+        .intro-heart-accent {
+            position: relative;
+            display: inline-block;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.3rem, 5.5vw, 3.45rem);
+            line-height: 1.1;
             color: #fef08a;
-            animation: wordHeartbeatBloom 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            padding: 0 0.14em;
+            will-change: transform, opacity;
         }
 
-        /* Intro Exit: Staggered Alternating Float-Up */
-        #actIntro.intro-out .intro-ornament-svg,
-        #actIntro.intro-out .intro-divider {
-            animation: fadeLiftUp 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-        }
-        #actIntro.intro-out .intro-b1-word:nth-child(odd),
-        #actIntro.intro-out .intro-word:nth-child(odd) {
-            animation: scatterTiltLeft 1.9s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-        }
-        #actIntro.intro-out .intro-b1-word:nth-child(even),
-        #actIntro.intro-out .intro-word:nth-child(even) {
-            animation: scatterTiltRight 1.9s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+        .intro-heart-underline {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 7px;
+            overflow: visible;
         }
 
-        @keyframes ornamentSpinBloom {
-            0% { opacity: 0; transform: scale3d(0.65, 0.65, 1) rotate(-45deg); }
-            100% { opacity: 1; transform: scale3d(1, 1, 1) rotate(0deg); }
-        }
-        @keyframes svgStrokeDraw {
-            to { stroke-dashoffset: 0; }
-        }
-        @keyframes silkRiseIn {
-            0% { opacity: 0; transform: translate3d(0, 20px, 0) scale3d(0.94, 0.94, 1); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
-        }
-        @keyframes lineExpandCenter {
-            0% { transform: scale3d(0, 1, 1); opacity: 0; }
-            100% { transform: scale3d(1, 1, 1); opacity: 1; }
-        }
-        @keyframes wordFlipUp3D {
-            0% { opacity: 0; transform: rotateX(-85deg) translate3d(0, 22px, 0); }
-            100% { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
-        }
-        @keyframes wordElasticPop {
-            0% { opacity: 0; transform: scale3d(0.25, 0.25, 1) translate3d(0, 14px, 0); }
-            65% { opacity: 1; transform: scale3d(1.12, 1.12, 1) translate3d(0, -3px, 0); }
-            100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
-        }
-        @keyframes wordDiagonalGlide {
-            0% { opacity: 0; transform: translate3d(-22px, -16px, 0) rotate(-14deg); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
-        }
-        @keyframes wordPendulumDrop {
-            0% { opacity: 0; transform: translate3d(0, -24px, 0) rotate(18deg); }
-            55% { opacity: 1; transform: translate3d(0, 2px, 0) rotate(-6deg); }
-            80% { opacity: 1; transform: translate3d(0, 0, 0) rotate(2.5deg); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
-        }
-        @keyframes wordSilkGlide {
-            0% { opacity: 0; transform: translate3d(-22px, 6px, 0) scale3d(0.88, 0.88, 1); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
-        }
-        @keyframes wordStretchSnap {
-            0% { opacity: 0; transform: scale3d(1.55, 0.65, 1) translate3d(0, 10px, 0); }
-            70% { opacity: 1; transform: scale3d(0.95, 1.04, 1) translate3d(0, 0, 0); }
-            100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
-        }
-        @keyframes wordSwivelY {
-            0% { opacity: 0; transform: rotateY(88deg) translate3d(12px, 0, 0); }
-            100% { opacity: 1; transform: rotateY(0deg) translate3d(0, 0, 0); }
-        }
-        @keyframes wordSkewRise {
-            0% { opacity: 0; transform: translate3d(16px, 18px, 0) skewX(-18deg); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
-        }
-        @keyframes wordHeartbeatBloom {
-            0% { opacity: 0; transform: scale3d(0.45, 0.45, 1); }
-            45% { opacity: 1; transform: scale3d(1.16, 1.16, 1); }
-            65% { opacity: 1; transform: scale3d(0.95, 0.95, 1); }
-            82% { opacity: 1; transform: scale3d(1.07, 1.07, 1); }
-            100% { opacity: 1; transform: scale3d(1, 1, 1); }
-        }
-        @keyframes fadeLiftUp {
-            0% { opacity: 1; transform: translate3d(0, 0, 0); }
-            100% { opacity: 0; transform: translate3d(0, -22px, 0); }
-        }
-        @keyframes scatterTiltLeft {
-            0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
-            100% { opacity: 0; transform: translate3d(-12px, -24px, 0) rotate(-5deg); }
-        }
-        @keyframes scatterTiltRight {
-            0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
-            100% { opacity: 0; transform: translate3d(12px, -24px, 0) rotate(5deg); }
+        .intro-heart-path {
+            fill: none;
+            stroke: rgba(254, 240, 138, 0.92);
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-dasharray: 220;
+            stroke-dashoffset: 0;
         }
 
         /* --------------------------------------------------------------------------
-           ACT 2: LATIN CALLIGRAPHY & MULTI-CHOREOGRAPHY MESSAGE
+           ACT 2: MAIN GREETING — PER-LETTER BOUNCE, WAVE, SPLIT-FLAP & DOMINOES
            -------------------------------------------------------------------------- */
         #actMain.active {
             pointer-events: auto;
@@ -310,8 +207,8 @@
         .main-title {
             font-family: 'Great Vibes', cursive;
             font-weight: 400;
-            font-size: clamp(3.25rem, 9.6vw, 6.7rem);
-            line-height: 1.14;
+            font-size: clamp(3.3rem, 9.8vw, 6.8rem);
+            line-height: 1.15;
             letter-spacing: 0.01em;
             display: flex;
             flex-wrap: wrap;
@@ -320,7 +217,7 @@
             margin-bottom: 0.15rem;
             cursor: pointer;
             perspective: 800px;
-            text-shadow: 0 4px 16px rgba(69, 6, 12, 0.55);
+            text-shadow: 0 4px 18px rgba(69, 6, 12, 0.65);
         }
 
         .word-group {
@@ -332,87 +229,13 @@
             display: inline-block;
             position: relative;
             color: #fffdf9;
-            opacity: 0;
             will-change: transform, opacity;
         }
 
-        /* 5 Distinct Per-Character Entrances for "Merry" */
-        #actMain.main-in .mc-arc-up {
-            animation: charArcUpTwist 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-in .mc-drop-bounce {
-            animation: charDropBounce 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-in .mc-swivel-3d {
-            animation: charSwivel3D 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-in .mc-skew-rise {
-            animation: charSkewRise 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-in .mc-swing-arc {
+        .word-merry .kinetic-char {
             transform-origin: 50% 0%;
-            animation: charSwingArc 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Smooth Calligraphic Ribbon Glide for "Christmas" */
-        #actMain.main-in .word-christmas .kinetic-char {
-            animation: christmasRibbonGlide 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        /* Hold State: Smooth Gentle Sine-Wave Float */
-        #actMain.main-hold .kinetic-char {
-            opacity: 1;
-            animation: ambientScriptWave 4.4s ease-in-out infinite;
-        }
-
-        /* Exit State: Alternating Curtain Out */
-        #actMain.main-out .kinetic-char {
-            animation: latinCharFlowOut 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-        }
-
-        @keyframes charArcUpTwist {
-            0% { opacity: 0; transform: translate3d(-14px, 30px, 0) rotate(-14deg) scale3d(0.75, 0.75, 1); }
-            65% { opacity: 1; transform: translate3d(2px, -4px, 0) rotate(3deg) scale3d(1.04, 1.04, 1); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale3d(1, 1, 1); }
-        }
-        @keyframes charDropBounce {
-            0% { opacity: 0; transform: translate3d(0, -32px, 0) scale3d(0.8, 1.2, 1); }
-            62% { opacity: 1; transform: translate3d(0, 4px, 0) scale3d(1.06, 0.94, 1); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
-        }
-        @keyframes charSwivel3D {
-            0% { opacity: 0; transform: rotateY(-90deg) translate3d(0, 16px, 0); }
-            100% { opacity: 1; transform: rotateY(0deg) translate3d(0, 0, 0); }
-        }
-        @keyframes charSkewRise {
-            0% { opacity: 0; transform: translate3d(16px, 24px, 0) skewX(-16deg); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
-        }
-        @keyframes charSwingArc {
-            0% { opacity: 0; transform: translate3d(12px, -22px, 0) rotate(16deg); }
-            65% { opacity: 1; transform: translate3d(-2px, 3px, 0) rotate(-4deg); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
-        }
-        @keyframes christmasRibbonGlide {
-            0% {
-                opacity: 0;
-                transform: translate3d(-16px, 14px, 0) skewX(-12deg) scale3d(0.86, 0.86, 1);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) skewX(0deg) scale3d(1, 1, 1);
-            }
-        }
-        @keyframes ambientScriptWave {
-            0%, 100% { transform: translate3d(0, 0, 0); }
-            50% { transform: translate3d(0, -4px, 0); }
-        }
-        @keyframes latinCharFlowOut {
-            0% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
-            100% { opacity: 0; transform: translate3d(0, -22px, 0) scale3d(0.95, 0.95, 1); }
-        }
-
-        /* Year 2026: 4-Digit Mechanical Split-Flap & Odometer Roll */
         .year-container {
             display: inline-flex;
             align-items: center;
@@ -424,95 +247,39 @@
         }
 
         .year-ornament-line {
-            width: clamp(34px, 7.5vw, 76px);
-            height: 1px;
-            background: rgba(254, 240, 138, 0.58);
-            transform: scale3d(0, 1, 1);
-            transition: transform 1.7s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform;
-        }
-
-        #actMain.main-in .year-ornament-line,
-        #actMain.main-hold .year-ornament-line {
-            transform: scale3d(1, 1, 1);
-            transition-delay: 2.0s;
-        }
-        #actMain.main-out .year-ornament-line {
-            transform: scale3d(0, 1, 1);
-            transition-delay: 0.15s;
-            transition-duration: 1.3s;
+            width: clamp(38px, 8vw, 82px);
+            height: 1.5px;
+            background: rgba(254, 240, 138, 0.72);
+            will-change: transform, opacity;
         }
 
         .year-mask {
             overflow: hidden;
             display: inline-flex;
-            height: 1.7em;
+            height: 1.8em;
             align-items: center;
-            padding: 0 0.25rem;
+            padding: 0 0.3rem;
             perspective: 500px;
         }
 
         .year-digit {
             display: inline-block;
             font-family: 'Lora', serif;
-            font-weight: 500;
-            font-size: clamp(1.06rem, 2.35vw, 1.44rem);
+            font-weight: 600;
+            font-size: clamp(1.1rem, 2.45vw, 1.48rem);
             letter-spacing: 0.28em;
-            color: rgba(254, 249, 195, 0.95);
-            text-shadow: 0 2px 10px rgba(69, 6, 12, 0.6);
-            opacity: 0;
+            color: rgba(254, 249, 195, 0.98);
+            text-shadow: 0 2px 10px rgba(69, 6, 12, 0.65);
             will-change: transform, opacity;
         }
 
-        #actMain.main-in .yd-roll-up {
-            animation: odometerRollUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-in .yd-flip-x {
-            animation: digitFlipX 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-in .yd-roll-down {
-            animation: odometerRollDown 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-in .yd-spin-lock {
-            animation: digitSpinLock 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-hold .year-digit {
-            transform: translate3d(0, 0, 0);
-            opacity: 1;
-        }
-        #actMain.main-out .year-digit {
-            animation: yearCollapseOut 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-        }
-
-        @keyframes odometerRollUp {
-            0% { transform: translate3d(0, 130%, 0); opacity: 0; }
-            100% { transform: translate3d(0, 0%, 0); opacity: 1; }
-        }
-        @keyframes digitFlipX {
-            0% { transform: rotateX(-90deg) scale3d(0.7, 0.7, 1); opacity: 0; }
-            100% { transform: rotateX(0deg) scale3d(1, 1, 1); opacity: 1; }
-        }
-        @keyframes odometerRollDown {
-            0% { transform: translate3d(0, -130%, 0); opacity: 0; }
-            100% { transform: translate3d(0, 0%, 0); opacity: 1; }
-        }
-        @keyframes digitSpinLock {
-            0% { transform: scale3d(0.3, 0.3, 1) rotate(-25deg); opacity: 0; }
-            100% { transform: scale3d(1, 1, 1) rotate(0deg); opacity: 1; }
-        }
-        @keyframes yearCollapseOut {
-            0% { transform: scale3d(1, 1, 1); opacity: 1; }
-            100% { transform: scale3d(0.6, 0.6, 1) translate3d(0, -16px, 0); opacity: 0; }
-        }
-
-        /* 3 Distinct Message Line Choreographies */
         .message-box {
-            max-width: min(93vw, 650px);
-            padding: 0.4rem 0.75rem;
+            max-width: min(93vw, 660px);
+            padding: 0.35rem 0.75rem;
         }
 
         .msg-line-mask {
-            padding: 0.2rem 0;
+            padding: 0.22rem 0;
         }
 
         .msg-line {
@@ -525,45 +292,33 @@
             font-size: clamp(1.03rem, 2.25vw, 1.35rem);
             line-height: 1.7;
             color: rgba(255, 253, 249, 0.96);
-            text-shadow: 0 2px 12px rgba(64, 7, 13, 0.72);
+            text-shadow: 0 2px 12px rgba(64, 7, 13, 0.78);
             perspective: 680px;
         }
 
-        /* Line 1 Words: Horizontal Wave-Cascade */
-        .m1-word {
+        .m1-word,
+        .m2-split-left,
+        .m3-word {
             display: inline-block;
-            opacity: 0;
-            transform: translate3d(-24px, 10px, 0);
             will-change: transform, opacity;
-        }
-        #actMain.main-in .m1-word {
-            animation: wordWaveGlide 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-hold .m1-word {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
         }
 
-        /* Line 2: Center-Outward Radial Bloom + Highlighted Calligraphic Phrase */
-        .msg-line-2 {
-            display: block;
-            opacity: 0;
-            transform: scale3d(0.88, 0.88, 1) translate3d(0, 12px, 0);
-            will-change: transform, opacity;
+        .m3-word {
+            transform-origin: 50% 100%;
         }
-        #actMain.main-in .msg-line-2 {
-            animation: msgCenterBloom 1.85s cubic-bezier(0.22, 1, 0.36, 1) 5.2s forwards;
-        }
-        #actMain.main-hold .msg-line-2 {
-            opacity: 1;
-            transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+
+        .m3-gold {
+            color: #fef08a;
+            font-weight: 500;
         }
 
         .msg-highlight {
             position: relative;
             display: inline-block;
             font-style: italic;
+            font-weight: 500;
             color: #fef9c3;
+            will-change: transform, opacity;
         }
 
         .highlight-underline-svg {
@@ -577,78 +332,18 @@
 
         .highlight-underline-path {
             fill: none;
-            stroke: rgba(254, 240, 138, 0.82);
-            stroke-width: 1.6;
+            stroke: rgba(254, 240, 138, 0.92);
+            stroke-width: 1.7;
             stroke-linecap: round;
             stroke-dasharray: 240;
-            stroke-dashoffset: 240;
-        }
-
-        #actMain.main-in .highlight-underline-path {
-            animation: svgStrokeDraw 1.7s cubic-bezier(0.22, 1, 0.36, 1) 6.3s forwards;
-        }
-        #actMain.main-hold .highlight-underline-path {
             stroke-dashoffset: 0;
         }
 
-        /* Line 3 Words: 3D Perspective Domino Cascade */
-        .m3-word {
-            display: inline-block;
-            opacity: 0;
-            transform-origin: 50% 100%;
-            transform: rotateX(-78deg) translate3d(0, 18px, 0);
-            will-change: transform, opacity;
-        }
-        #actMain.main-in .m3-word {
-            animation: wordDominoSwing 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actMain.main-hold .m3-word {
-            opacity: 1;
-            transform: rotateX(0deg) translate3d(0, 0, 0);
-        }
-
-        /* Main Message Multi-Direction Exit */
-        #actMain.main-out .msg-line-1 {
-            animation: msgExitLeft 1.45s cubic-bezier(0.4, 0, 0.2, 1) 0s forwards;
-        }
-        #actMain.main-out .msg-line-2 {
-            animation: msgExitScale 1.45s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
-        }
-        #actMain.main-out .msg-line-3 {
-            animation: msgExitRight 1.45s cubic-bezier(0.4, 0, 0.2, 1) 0.4s forwards;
-        }
-
-        @keyframes wordWaveGlide {
-            0% { opacity: 0; transform: translate3d(-24px, 12px, 0); }
-            60% { opacity: 1; transform: translate3d(2px, -3px, 0); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0); }
-        }
-        @keyframes msgCenterBloom {
-            0% { opacity: 0; transform: scale3d(0.88, 0.88, 1) translate3d(0, 12px, 0); }
-            100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
-        }
-        @keyframes wordDominoSwing {
-            0% { opacity: 0; transform: rotateX(-78deg) translate3d(0, 18px, 0); }
-            100% { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
-        }
-        @keyframes msgExitLeft {
-            0% { opacity: 1; transform: translate3d(0, 0, 0); }
-            100% { opacity: 0; transform: translate3d(-32px, -8px, 0); }
-        }
-        @keyframes msgExitScale {
-            0% { opacity: 1; transform: scale3d(1, 1, 1); }
-            100% { opacity: 0; transform: scale3d(0.9, 0.9, 1); }
-        }
-        @keyframes msgExitRight {
-            0% { opacity: 1; transform: translate3d(0, 0, 0); }
-            100% { opacity: 0; transform: translate3d(32px, -8px, 0); }
-        }
-
         /* --------------------------------------------------------------------------
-           ACT 3: STARRY NIGHT OUTRO (MULTI-STYLE SCRIPT + KINETIC WORD CHOREOGRAPHY)
+           ACT 3: STARRY NIGHT OUTRO — 3-PART SCRIPT + 2 CONTRASTING CLOSING LINES
            -------------------------------------------------------------------------- */
         #actOutro {
-            top: clamp(4.2rem, 17vh, 9.4rem);
+            top: clamp(3.8rem, 15.5vh, 8.8rem);
         }
 
         #actOutro.active {
@@ -660,68 +355,46 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.7rem;
         }
 
         .outro-star-svg {
-            width: clamp(32px, 5vw, 44px);
-            height: clamp(32px, 5vw, 44px);
+            width: clamp(36px, 5.5vw, 50px);
+            height: clamp(36px, 5.5vw, 50px);
             margin-bottom: 0.35rem;
-            opacity: 0;
-            transform: scale3d(0.4, 0.4, 1) rotate(-60deg);
             will-change: transform, opacity;
         }
 
         .outro-star-path {
-            fill: rgba(254, 240, 138, 0.16);
-            stroke: rgba(254, 240, 138, 0.9);
-            stroke-width: 1.4;
+            fill: rgba(254, 240, 138, 0.24);
+            stroke: rgba(254, 240, 138, 0.95);
+            stroke-width: 1.5;
             stroke-linejoin: round;
             stroke-dasharray: 160;
-            stroke-dashoffset: 160;
+            stroke-dashoffset: 0;
         }
 
         .outro-flourish-svg {
-            width: clamp(120px, 26vw, 195px);
+            width: clamp(130px, 28vw, 210px);
             height: 22px;
-            opacity: 0;
         }
 
         .outro-flourish-path {
             fill: none;
-            stroke: rgba(254, 240, 138, 0.85);
-            stroke-width: 1.45;
+            stroke: rgba(254, 240, 138, 0.9);
+            stroke-width: 1.5;
             stroke-linecap: round;
             stroke-dasharray: 260;
-            stroke-dashoffset: 260;
+            stroke-dashoffset: 0;
         }
 
-        #actOutro.outro-in .outro-star-svg,
-        #actOutro.outro-hold .outro-star-svg {
-            animation: outroStarTwirlIn 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-        }
-        #actOutro.outro-in .outro-star-path,
-        #actOutro.outro-hold .outro-star-path {
-            animation: svgStrokeDraw 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
-        }
-        #actOutro.outro-in .outro-flourish-svg,
-        #actOutro.outro-hold .outro-flourish-svg {
-            opacity: 1;
-            transition: opacity 1s ease 0.4s;
-        }
-        #actOutro.outro-in .outro-flourish-path,
-        #actOutro.outro-hold .outro-flourish-path {
-            animation: svgStrokeDraw 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-        }
-
-        /* Connected Cursive Words so Great Vibes script ligatures stay intact */
         .outro-script {
             font-family: 'Great Vibes', cursive;
             font-weight: 400;
-            font-size: clamp(2.85rem, 7.8vw, 5.1rem);
+            font-size: clamp(2.9rem, 8vw, 5.2rem);
             line-height: 1.24;
             color: #fffdf9;
-            text-shadow: 0 3px 22px rgba(147, 197, 253, 0.38);
+            text-shadow: 0 3px 24px rgba(147, 197, 253, 0.45);
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -730,214 +403,61 @@
             perspective: 720px;
         }
 
+        .outro-script-float {
+            display: inline-block;
+            will-change: transform;
+        }
+
         .outro-script-word {
             display: inline-block;
-            opacity: 0;
             padding: 0 0.06em;
             will-change: transform, opacity;
         }
 
-        /* 3 Distinct Cursive Word Entrances */
-        #actOutro.outro-in .osw-sweep {
-            animation: outroScriptSweep 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
-        }
-        #actOutro.outro-in .osw-bloom {
-            animation: outroScriptBloom 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
-        }
-        #actOutro.outro-in .osw-glide {
-            animation: outroScriptGlide 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
-        }
-
-        /* Gentle Starlight Breathing Float during Outro Hold */
-        #actOutro.outro-hold .outro-script-word {
-            opacity: 1;
-            animation: outroAmbientFloat 5.2s ease-in-out infinite;
-        }
-        #actOutro.outro-hold .osw-sweep { animation-delay: 0s; }
-        #actOutro.outro-hold .osw-bloom { animation-delay: 0.6s; }
-        #actOutro.outro-hold .osw-glide { animation-delay: 1.2s; }
-
         .outro-divider {
-            width: clamp(90px, 24vw, 165px);
-            height: 1px;
+            width: clamp(95px, 25vw, 175px);
+            height: 1.5px;
             margin: 0.85rem auto 1rem;
-            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.72), transparent);
-            transform: scale3d(0, 1, 1);
-            opacity: 0;
+            background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.82), transparent);
             will-change: transform, opacity;
         }
 
-        #actOutro.outro-in .outro-divider {
-            animation: lineExpandCenter 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.3s forwards;
-        }
-        #actOutro.outro-hold .outro-divider {
-            opacity: 1;
-            transform: scale3d(1, 1, 1);
+        .outro-closing-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            max-width: min(92vw, 640px);
+            padding: 0 0.35em;
         }
 
-        /* Multi-Choreography Per-Word Outro Tagline */
         .outro-tagline {
             font-family: 'Lora', serif;
             font-style: italic;
-            font-size: clamp(1.04rem, 2.3vw, 1.34rem);
-            line-height: 1.68;
-            letter-spacing: 0.015em;
-            color: rgba(241, 245, 249, 0.96);
-            text-shadow: 0 2px 14px rgba(6, 11, 25, 0.88);
+            font-size: clamp(1.04rem, 2.35vw, 1.36rem);
+            line-height: 1.65;
+            color: rgba(241, 245, 249, 0.97);
+            text-shadow: 0 2px 14px rgba(6, 11, 25, 0.9);
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.32em;
-            max-width: min(92vw, 610px);
-            padding: 0 0.35em;
+            align-items: baseline;
+            gap: 0.34em;
             perspective: 720px;
         }
 
         .outro-tag-word {
             display: inline-block;
-            opacity: 0;
             will-change: transform, opacity;
         }
 
-        #actOutro.outro-in .ow-star-drop {
-            animation: wordPendulumDrop 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actOutro.outro-in .ow-float-rise {
-            animation: silkRiseIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actOutro.outro-in .ow-swivel-3d {
-            animation: wordSwivelY 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actOutro.outro-in .ow-flip-up {
-            transform-origin: 50% 100%;
-            animation: wordFlipUp3D 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actOutro.outro-in .ow-skew-glide {
-            animation: wordSkewRise 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actOutro.outro-in .ow-diag-drift {
-            animation: wordDiagonalGlide 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        #actOutro.outro-in .ow-gold-glow {
+        .ot-starburst {
             color: #fef08a;
-            animation: wordHeartbeatBloom 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        #actOutro.outro-hold .outro-tag-word {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-        }
-        #actOutro.outro-hold .ow-gold-glow {
-            color: #fef08a;
-        }
-
-        @keyframes outroStarTwirlIn {
-            0% { opacity: 0; transform: scale3d(0.4, 0.4, 1) rotate(-60deg); }
-            100% { opacity: 1; transform: scale3d(1, 1, 1) rotate(0deg); }
-        }
-        @keyframes outroScriptSweep {
-            0% { opacity: 0; transform: translate3d(-26px, 22px, 0) rotate(-8deg) scale3d(0.84, 0.84, 1); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale3d(1, 1, 1); }
-        }
-        @keyframes outroScriptBloom {
-            0% { opacity: 0; transform: scale3d(0.65, 0.65, 1) translate3d(0, 18px, 0); }
-            65% { opacity: 1; transform: scale3d(1.05, 1.05, 1) translate3d(0, -2px, 0); }
-            100% { opacity: 1; transform: scale3d(1, 1, 1) translate3d(0, 0, 0); }
-        }
-        @keyframes outroScriptGlide {
-            0% { opacity: 0; transform: translate3d(26px, 16px, 0) skewX(-10deg); }
-            100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
-        }
-        @keyframes outroAmbientFloat {
-            0%, 100% { transform: translate3d(0, 0, 0); }
-            50% { transform: translate3d(0, -5px, 0); }
-        }
-
-        /* --------------------------------------------------------------------------
-           SUBTLE MUSIC TOGGLE / TAP-FOR-SOUND INDICATOR
-           -------------------------------------------------------------------------- */
-        .music-toggle {
-            position: fixed;
-            right: max(1rem, env(safe-area-inset-right));
-            bottom: max(1rem, env(safe-area-inset-bottom));
-            z-index: 10;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            min-height: 40px;
-            padding: 0.45rem 0.85rem;
-            border-radius: 999px;
-            border: 1px solid rgba(254, 240, 138, 0.35);
-            background: rgba(30, 8, 12, 0.45);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: #fffdf9;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.8rem;
             font-weight: 500;
-            letter-spacing: 0.02em;
-            cursor: pointer;
-            pointer-events: auto;
-            transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
         }
 
-        .music-toggle:hover {
-            background: rgba(30, 8, 12, 0.65);
-            border-color: rgba(254, 240, 138, 0.65);
-        }
-
-        .music-toggle:active {
-            transform: scale(0.96);
-        }
-
-        .music-toggle:focus-visible {
-            outline: 2px solid #fef08a;
-            outline-offset: 2px;
-        }
-
-        .music-toggle.is-prompt {
-            animation: musicPromptPulse 2.4s ease-in-out infinite;
-        }
-
-        .music-toggle.is-playing {
-            padding: 0.5rem;
-            opacity: 0.72;
-        }
-
-        .music-toggle.is-playing:hover {
-            opacity: 1;
-        }
-
-        .music-toggle.is-playing .music-toggle-label {
-            display: none;
-        }
-
-        .music-toggle svg {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 1.9;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .music-toggle .icon-sound-on {
-            display: none;
-        }
-
-        .music-toggle.is-playing .icon-sound-on {
-            display: block;
-        }
-
-        .music-toggle.is-playing .icon-sound-off {
-            display: none;
-        }
-
-        @keyframes musicPromptPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.28); }
-            50% { box-shadow: 0 0 0 7px rgba(254, 240, 138, 0); }
+        .ot-bounce {
+            color: #fef9c3;
         }
 
         @media (max-width: 640px) {
@@ -945,10 +465,10 @@
                 top: 2.1rem;
             }
             #actIntro {
-                top: 3.8rem;
+                top: 3.6rem;
             }
             #actOutro {
-                top: 4.8rem;
+                top: 4.7rem;
             }
         }
     </style>
@@ -961,18 +481,21 @@
     <!-- 2. NATIVE AUTOPLAY LOOPING STEREO CHRISTMAS AUDIO -->
     <audio id="bgMusic" autoplay loop playsinline preload="auto"></audio>
 
-    <!-- 3. 3-ACT MOTION TYPOGRAPHY STAGE -->
+    <!-- 3. 3-ACT HIGH-CONTRAST MOTION TYPOGRAPHY STAGE -->
     <main class="typography-stage" id="typographyStage">
 
         <!-- ACT 1: INTRO -->
         <section id="actIntro" class="motion-act" aria-label="Intro">
-            <svg class="intro-ornament-svg" viewBox="0 0 64 64" aria-hidden="true">
-                <circle class="intro-ring-path" cx="32" cy="32" r="24" />
-                <path class="intro-star-path" d="M32 6 L36.5 27.5 L58 32 L36.5 36.5 L32 58 L27.5 36.5 L6 32 L27.5 27.5 Z" />
+            <svg id="introOrnament" class="intro-ornament-svg" viewBox="0 0 64 64" aria-hidden="true">
+                <circle id="introRingPath" class="intro-ring-path" cx="32" cy="32" r="24" />
+                <path id="introStarPath" class="intro-star-path" d="M32 6 L36.5 27.5 L58 32 L36.5 36.5 L32 58 L27.5 36.5 L6 32 L27.5 27.5 Z" />
             </svg>
-            <p id="introBeat1" class="intro-beat-1" aria-label="Before this year comes to a close..."></p>
-            <div class="intro-divider"></div>
-            <p id="introBeat2" class="intro-beat-2" aria-label="here is a small wish, straight from the heart."></p>
+            <div class="intro-sentence-1-wrap">
+                <p id="introSentence1" class="intro-sentence-1">Before this year comes to a close...</p>
+            </div>
+            <div id="introDivider" class="intro-divider"></div>
+            <p id="introLine2" class="intro-line-2" aria-label="here is a small wish,"></p>
+            <p id="introLine3" class="intro-line-3" aria-label="straight from the heart."></p>
         </section>
 
         <!-- ACT 2: MAIN GREETING -->
@@ -980,14 +503,14 @@
             <h1 id="mainTitle" class="main-title" aria-label="Merry Christmas"></h1>
 
             <div id="yearWrapper" class="year-container" aria-label="2026">
-                <span class="year-ornament-line"></span>
+                <span id="yearLineLeft" class="year-ornament-line"></span>
                 <div class="year-mask" id="yearDigits">
-                    <span class="year-digit yd-roll-up">2</span>
-                    <span class="year-digit yd-flip-x">0</span>
-                    <span class="year-digit yd-roll-down">2</span>
-                    <span class="year-digit yd-spin-lock">6</span>
+                    <span class="year-digit">2</span>
+                    <span class="year-digit">0</span>
+                    <span class="year-digit">2</span>
+                    <span class="year-digit">6</span>
                 </div>
-                <span class="year-ornament-line"></span>
+                <span id="yearLineRight" class="year-ornament-line"></span>
             </div>
 
             <div class="message-box">
@@ -996,12 +519,12 @@
                         <p id="msgLine1" class="msg-line msg-line-1" aria-label="After everything this year has brought,"></p>
                     </div>
                     <div class="msg-line-mask">
-                        <p class="msg-line msg-line-2">
-                            I hope this season gives you
-                            <span class="msg-highlight">
+                        <p id="msgLine2" class="msg-line msg-line-2">
+                            <span id="m2Left" class="m2-split-left">I hope this season gives you</span>
+                            <span id="m2Right" class="msg-highlight">
                                 rest, peace of mind,
                                 <svg class="highlight-underline-svg" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true">
-                                    <path class="highlight-underline-path" d="M2 5 Q 100 1, 198 5" />
+                                    <path id="highlightUnderlinePath" class="highlight-underline-path" d="M2 5 Q 100 1, 198 5" />
                                 </svg>
                             </span>
                         </p>
@@ -1013,37 +536,25 @@
             </div>
         </section>
 
-        <!-- ACT 3: OUTRO -->
+        <!-- ACT 3: STARRY NIGHT OUTRO -->
         <section id="actOutro" class="motion-act" aria-label="Outro">
             <div class="outro-emblem-wrap" aria-hidden="true">
-                <svg class="outro-star-svg" viewBox="0 0 48 48">
-                    <path class="outro-star-path" d="M24 4 L28.2 19.8 L44 24 L28.2 28.2 L24 44 L19.8 28.2 L4 24 L19.8 19.8 Z" />
+                <svg id="outroStarSvg" class="outro-star-svg" viewBox="0 0 48 48">
+                    <path id="outroStarPath" class="outro-star-path" d="M24 4 L28.2 19.8 L44 24 L28.2 28.2 L24 44 L19.8 28.2 L4 24 L19.8 19.8 Z" />
                 </svg>
-                <svg class="outro-flourish-svg" viewBox="0 0 180 24">
-                    <path class="outro-flourish-path" d="M12 14 Q 55 4, 90 12 T 168 10" />
+                <svg id="outroFlourishSvg" class="outro-flourish-svg" viewBox="0 0 180 24">
+                    <path id="outroFlourishPath" class="outro-flourish-path" d="M12 14 Q 55 4, 90 12 T 168 10" />
                 </svg>
             </div>
             <p id="outroScript" class="outro-script" aria-label="Warmest wishes, always"></p>
-            <div class="outro-divider"></div>
-            <p id="outroTagline" class="outro-tagline" aria-label="May the coming year be gentle, bright, and kind to you."></p>
+            <div id="outroDivider" class="outro-divider"></div>
+            <div class="outro-closing-box">
+                <p id="outroTagline1" class="outro-tagline" aria-label="May the coming year be gentle,"></p>
+                <p id="outroTagline2" class="outro-tagline" aria-label="bright, and kind to you."></p>
+            </div>
         </section>
 
     </main>
-
-    <!-- 4. MUSIC INDICATOR / MUTE-UNMUTE TOGGLE -->
-    <button id="musicToggle" class="music-toggle is-prompt" type="button" aria-label="Play music" aria-pressed="false">
-        <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-        <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <span class="music-toggle-label">Tap for music</span>
-    </button>
 
     <script>
         (function () {
@@ -1053,20 +564,19 @@
             const canvas = document.getElementById('christmasCanvas');
             const ctx = canvas.getContext('2d', { alpha: false });
             const bgMusicEl = document.getElementById('bgMusic');
-            const musicToggleEl = document.getElementById('musicToggle');
-            const musicToggleLabelEl = musicToggleEl ? musicToggleEl.querySelector('.music-toggle-label') : null;
 
             const actIntro = document.getElementById('actIntro');
             const actMain = document.getElementById('actMain');
             const actOutro = document.getElementById('actOutro');
-            const introBeat1El = document.getElementById('introBeat1');
-            const introBeat2El = document.getElementById('introBeat2');
+            const introLine2El = document.getElementById('introLine2');
+            const introLine3El = document.getElementById('introLine3');
             const mainTitleEl = document.getElementById('mainTitle');
             const yearWrapperEl = document.getElementById('yearWrapper');
             const msgLine1El = document.getElementById('msgLine1');
             const msgLine3El = document.getElementById('msgLine3');
             const outroScriptEl = document.getElementById('outroScript');
-            const outroTaglineEl = document.getElementById('outroTagline');
+            const outroTagline1El = document.getElementById('outroTagline1');
+            const outroTagline2El = document.getElementById('outroTagline2');
 
             let width = window.innerWidth;
             let height = window.innerHeight;
@@ -1085,7 +595,7 @@
                 x: window.innerWidth + 180,
                 y: window.innerHeight * 0.73,
                 scale: 1,
-                baseSpeed: 1.55,
+                baseSpeed: 1.65,
                 boostTimer: 0
             };
 
@@ -1098,6 +608,7 @@
             let frontHillWave = [];
             let stardustTrail = [];
             let interactiveSparkles = [];
+            let activeAnimations = [];
 
             // Safe roundRect polyfill for all mobile WebViews
             if (ctx && typeof ctx.roundRect !== 'function') {
@@ -1126,13 +637,12 @@
             }
 
             /* ------------------------------------------------------------------------
-               2. ZERO-CPU-OVERHEAD STEREO CHRISTMAS MEDLEY SYNTHESIZER (AUTOPLAY WAV)
+               2. STEREO CHRISTMAS MEDLEY SYNTHESIZER (AUTOPLAY LOOPING WAV)
                ------------------------------------------------------------------------ */
             const ChristmasAudioPlayer = (function () {
                 let sfxPool = [];
                 let sfxPoolIdx = 0;
-                let userMuted = false;
-                let hasStartedOnce = false;
+                let unlockRetryTimer = null;
 
                 const N = {
                     C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08,
@@ -1288,20 +798,19 @@
                 }
 
                 function synthesizeMedleyWavUrl() {
-                    const sampleRate = 22050;
-                    const totalDuration = MEDLEY.reduce((acc, s) => acc + s.d, 0) + 1.2;
+                    const sampleRate = 16000;
+                    const totalDuration = MEDLEY.reduce((acc, s) => acc + s.d, 0) + 1.0;
                     const totalSamples = Math.ceil(totalDuration * sampleRate);
                     const left = new Float32Array(totalSamples);
                     const right = new Float32Array(totalSamples);
 
-                    let cursorSec = 0.12;
+                    let cursorSec = 0.08;
                     const twoPi = Math.PI * 2;
 
                     for (let sIdx = 0; sIdx < MEDLEY.length; sIdx++) {
                         const step = MEDLEY[sIdx];
                         const startSample = Math.floor(cursorSec * sampleRate);
 
-                        // 1. Celesta Bell Melody
                         if (step.f > 0) {
                             const noteLenSec = Math.max(step.d * 1.5, 0.62);
                             const noteSamples = Math.min(totalSamples - startSample, Math.floor(noteLenSec * sampleRate));
@@ -1324,7 +833,6 @@
                             }
                         }
 
-                        // 2. Warm Arpeggiated Harp Chords
                         const chordNotes = [];
                         if (step.bass) chordNotes.push(step.bass);
                         if (step.chord) chordNotes.push(...step.chord);
@@ -1349,16 +857,14 @@
                             }
                         }
 
-                        // 3. Festive Sleigh Bells
                         if (step.bell) {
-                            const bSamples = Math.min(totalSamples - startSample, Math.floor(0.16 * sampleRate));
-                            const b1 = twoPi * 4320 / sampleRate;
-                            const b2 = twoPi * 5890 / sampleRate;
-                            const b3 = twoPi * 7410 / sampleRate;
+                            const bSamples = Math.min(totalSamples - startSample, Math.floor(0.15 * sampleRate));
+                            const b1 = twoPi * 4100 / sampleRate;
+                            const b2 = twoPi * 5600 / sampleRate;
                             for (let i = 0; i < bSamples; i++) {
                                 const t = i / sampleRate;
                                 const env = (t < 0.008 ? t / 0.008 : 1) * Math.exp(-t * 26);
-                                const jingle = (Math.sin(b1 * i) + Math.sin(b2 * i) * 0.8 + Math.sin(b3 * i) * 0.6 + (Math.random() - 0.5) * 0.7) * env * 0.026;
+                                const jingle = (Math.sin(b1 * i) + Math.sin(b2 * i) * 0.8 + (Math.random() - 0.5) * 0.7) * env * 0.026;
                                 left[startSample + i] += jingle * 0.85;
                                 right[startSample + i] += jingle * 1.15;
                             }
@@ -1367,7 +873,6 @@
                         cursorSec += step.d;
                     }
 
-                    // 4. Stereo Hall Reverb Tail
                     const d1 = Math.floor(0.088 * sampleRate);
                     const d2 = Math.floor(0.142 * sampleRate);
                     for (let i = d2; i < totalSamples; i++) {
@@ -1379,7 +884,7 @@
                 }
 
                 function synthesizeSleighJingleUrl() {
-                    const sampleRate = 22050;
+                    const sampleRate = 16000;
                     const samples = Math.floor(0.45 * sampleRate);
                     const left = new Float32Array(samples);
                     const right = new Float32Array(samples);
@@ -1394,8 +899,8 @@
                             const t = i / sampleRate;
                             const env = (t < 0.006 ? t / 0.006 : 1) * Math.exp(-t * 24);
                             const sig = (
-                                Math.sin(twoPi * 4400 * i / sampleRate) +
-                                Math.sin(twoPi * 5950 * i / sampleRate) * 0.8 +
+                                Math.sin(twoPi * 4200 * i / sampleRate) +
+                                Math.sin(twoPi * 5750 * i / sampleRate) * 0.8 +
                                 (Math.random() - 0.5) * 0.9
                             ) * env * vol;
                             left[start + i] += sig;
@@ -1406,64 +911,24 @@
                     return URL.createObjectURL(encodeStereoWavBlob(left, right, sampleRate));
                 }
 
-                function syncToggleUi() {
-                    if (!musicToggleEl) return;
-                    const isPlaying = Boolean(bgMusicEl && !bgMusicEl.paused && !bgMusicEl.muted);
-                    musicToggleEl.classList.toggle('is-playing', isPlaying);
-                    musicToggleEl.classList.toggle('is-prompt', !isPlaying && !userMuted);
-                    musicToggleEl.setAttribute('aria-pressed', String(isPlaying));
-                    musicToggleEl.setAttribute('aria-label', isPlaying ? 'Mute music' : 'Play music');
-                    if (musicToggleLabelEl) {
-                        musicToggleLabelEl.textContent = hasStartedOnce ? 'Music off' : 'Tap for music';
-                    }
-                }
-
-                function tryAutoPlay(allowMutedFallback = false) {
-                    if (userMuted || !bgMusicEl || !bgMusicEl.src) return;
-                    if (!bgMusicEl.paused && !bgMusicEl.muted) {
-                        hasStartedOnce = true;
-                        syncToggleUi();
+                function tryAutoPlay() {
+                    if (!bgMusicEl || !bgMusicEl.src) return;
+                    if (!bgMusicEl.paused) {
+                        if (unlockRetryTimer) {
+                            clearInterval(unlockRetryTimer);
+                            unlockRetryTimer = null;
+                        }
                         return;
                     }
-                    bgMusicEl.muted = false;
                     bgMusicEl.volume = 0.72;
                     const playPromise = bgMusicEl.play();
                     if (playPromise && typeof playPromise.then === 'function') {
                         playPromise.then(() => {
-                            hasStartedOnce = true;
-                            syncToggleUi();
-                        }).catch(() => {
-                            if (allowMutedFallback) {
-                                bgMusicEl.muted = true;
-                                bgMusicEl.play().catch(() => {});
+                            if (unlockRetryTimer) {
+                                clearInterval(unlockRetryTimer);
+                                unlockRetryTimer = null;
                             }
-                            syncToggleUi();
-                        });
-                    }
-                }
-
-                function toggle() {
-                    if (!bgMusicEl || !bgMusicEl.src) return;
-                    if (!bgMusicEl.paused && !bgMusicEl.muted) {
-                        userMuted = true;
-                        bgMusicEl.pause();
-                        syncToggleUi();
-                    } else {
-                        userMuted = false;
-                        bgMusicEl.muted = false;
-                        bgMusicEl.volume = 0.72;
-                        const playPromise = bgMusicEl.play();
-                        if (playPromise && typeof playPromise.then === 'function') {
-                            playPromise.then(() => {
-                                hasStartedOnce = true;
-                                syncToggleUi();
-                            }).catch(() => {
-                                syncToggleUi();
-                            });
-                        } else {
-                            hasStartedOnce = true;
-                            syncToggleUi();
-                        }
+                        }).catch(() => {});
                     }
                 }
 
@@ -1474,29 +939,20 @@
                         bgMusicEl.src = medleyUrl;
                         bgMusicEl.volume = 0.72;
 
-                        bgMusicEl.addEventListener('play', () => {
-                            if (!bgMusicEl.muted) hasStartedOnce = true;
-                            syncToggleUi();
-                        });
-                        bgMusicEl.addEventListener('pause', syncToggleUi);
-                        bgMusicEl.addEventListener('volumechange', syncToggleUi);
-
                         sfxPool = [new Audio(jingleUrl), new Audio(jingleUrl)];
                         sfxPool.forEach((a) => {
                             a.volume = 0.65;
                             a.preload = 'auto';
                         });
 
-                        syncToggleUi();
-                        tryAutoPlay(true);
-                    } catch (e) {
-                        // Safe fallback if audio synthesis is restricted
-                    }
+                        tryAutoPlay();
+                        unlockRetryTimer = window.setInterval(tryAutoPlay, 300);
+                    } catch (e) {}
                 }
 
                 function playBoostJingle() {
                     tryAutoPlay();
-                    if (userMuted || sfxPool.length === 0) return;
+                    if (sfxPool.length === 0) return;
                     try {
                         const sfx = sfxPool[sfxPoolIdx % sfxPool.length];
                         sfxPoolIdx++;
@@ -1505,7 +961,7 @@
                     } catch (e) {}
                 }
 
-                return { init, tryAutoPlay, toggle, playBoostJingle };
+                return { init, tryAutoPlay, playBoostJingle };
             })();
 
             /* ------------------------------------------------------------------------
@@ -1527,15 +983,16 @@
                     bucket: idx % 3
                 }));
 
-                const starCount = isMobile ? 95 : 175;
+                // Rich Starfield for the Starry Night Outro
+                const starCount = isMobile ? 150 : 250;
                 nightStars = Array.from({ length: starCount }, () => ({
                     x: Math.random() * width,
-                    y: Math.random() * (height * 0.84),
-                    radius: Math.random() * 1.8 + 0.6,
-                    twinkleSpeed: Math.random() * 0.04 + 0.015,
+                    y: Math.random() * (height * 0.85),
+                    radius: Math.random() * 2.1 + 0.75,
+                    twinkleSpeed: Math.random() * 0.045 + 0.018,
                     phase: Math.random() * Math.PI * 2,
-                    isBright: Math.random() > 0.84,
-                    isGold: Math.random() > 0.75
+                    isBright: Math.random() > 0.76,
+                    isGold: Math.random() > 0.68
                 }));
 
                 backHillWave = [];
@@ -1595,98 +1052,86 @@
             }
 
             /* ------------------------------------------------------------------------
-               4. RICH MULTI-STYLE KINETIC TYPOGRAPHY BUILDER & TIMELINE
+               4. WEB ANIMATIONS API (WAAPI) MULTI-CHOREOGRAPHY ENGINE
                ------------------------------------------------------------------------ */
             function buildKineticTypography() {
-                // Act 1 Beat 1: Per-Word Silk Rise
-                const b1Phrase = 'Before this year comes to a close...';
-                introBeat1El.innerHTML = '';
-                b1Phrase.split(' ').forEach((word, idx) => {
+                // Act 1 Line 2: 3D Hinged Signboard Flip-Down per Word
+                const introL2Words = ['here', 'is', 'a', 'small', 'wish,'];
+                introLine2El.innerHTML = '';
+                introL2Words.forEach((word) => {
                     const span = document.createElement('span');
-                    span.className = 'intro-b1-word';
+                    span.className = 'intro-hinge-word';
                     span.textContent = word;
-                    span.style.animationDelay = `${1.05 + idx * 0.16}s`;
-                    introBeat1El.appendChild(span);
+                    introLine2El.appendChild(span);
                 });
 
-                // Act 1 Beat 2: 9 Distinct Per-Word Kinetic Presets
-                const b2Presets = [
-                    { word: 'here', cls: 'iw-flip3d' },
-                    { word: 'is', cls: 'iw-pop' },
-                    { word: 'a', cls: 'iw-diag' },
-                    { word: 'small', cls: 'iw-pendulum' },
-                    { word: 'wish,', cls: 'iw-wipe' },
-                    { word: 'straight', cls: 'iw-stretch' },
-                    { word: 'from', cls: 'iw-swivel' },
-                    { word: 'the', cls: 'iw-skew' },
-                    { word: 'heart.', cls: 'iw-heartbeat' }
-                ];
-                introBeat2El.innerHTML = '';
-                b2Presets.forEach((item, idx) => {
+                // Act 1 Line 3: Elastic Pop Words + Large Calligraphic Heart Accent
+                introLine3El.innerHTML = '';
+                ['straight', 'from'].forEach((word) => {
                     const span = document.createElement('span');
-                    span.className = `intro-word ${item.cls}`;
-                    span.textContent = item.word;
-                    span.style.animationDelay = `${3.1 + idx * 0.24}s`;
-                    introBeat2El.appendChild(span);
+                    span.className = 'intro-pop-word';
+                    span.textContent = word;
+                    introLine3El.appendChild(span);
                 });
 
-                // Act 2 Title: "Merry" (5 unique char animations) + "Christmas" (ribbon glide)
+                const heartAccent = document.createElement('span');
+                heartAccent.id = 'introHeartAccent';
+                heartAccent.className = 'intro-heart-accent';
+                heartAccent.innerHTML = `the heart.<svg class="intro-heart-underline" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path id="introHeartPath" class="intro-heart-path" d="M2 5 Q 100 1, 198 5" /></svg>`;
+                introLine3El.appendChild(heartAccent);
+
+                // Act 2 Title: "Merry" (Pendulum Bounce) vs "Christmas" (Rolling Wave)
                 mainTitleEl.innerHTML = '';
-                const merryPresets = ['mc-arc-up', 'mc-drop-bounce', 'mc-swivel-3d', 'mc-skew-rise', 'mc-swing-arc'];
                 const words = [
-                    { text: 'Merry', cls: 'word-merry', baseDelay: 0.3 },
-                    { text: 'Christmas', cls: 'word-christmas', baseDelay: 1.0 }
+                    { text: 'Merry', cls: 'word-merry' },
+                    { text: 'Christmas', cls: 'word-christmas' }
                 ];
 
-                let globalCharIdx = 0;
                 words.forEach((w) => {
                     const wordWrap = document.createElement('span');
                     wordWrap.className = `word-group ${w.cls}`;
 
-                    w.text.split('').forEach((char, idx) => {
+                    w.text.split('').forEach((char) => {
                         const charSpan = document.createElement('span');
-                        const presetCls = w.cls === 'word-merry' ? ` ${merryPresets[idx % merryPresets.length]}` : '';
-                        charSpan.className = `kinetic-char${presetCls}`;
+                        charSpan.className = 'kinetic-char';
                         charSpan.textContent = char;
-                        charSpan.dataset.delayIn = `${w.baseDelay + idx * 0.12}s`;
-                        charSpan.dataset.delayWave = `${globalCharIdx * 0.15}s`;
-                        charSpan.dataset.delayOut = `${globalCharIdx * 0.055}s`;
                         wordWrap.appendChild(charSpan);
-                        globalCharIdx++;
                     });
 
                     mainTitleEl.appendChild(wordWrap);
                 });
 
-                // Year 2026 Digits
-                const digits = document.querySelectorAll('#yearDigits .year-digit');
-                digits.forEach((digit, idx) => {
-                    digit.style.animationDelay = `${2.2 + idx * 0.16}s`;
-                });
-
-                // Act 2 Message Line 1: Per-Word Wave Glide
+                // Act 2 Message Line 1: Crisp Typewriter Staccato Pop
                 const m1Text = 'After everything this year has brought,';
                 msgLine1El.innerHTML = '';
-                m1Text.split(' ').forEach((word, idx) => {
+                m1Text.split(' ').forEach((word) => {
                     const span = document.createElement('span');
                     span.className = 'm1-word';
                     span.textContent = word;
-                    span.style.animationDelay = `${3.45 + idx * 0.18}s`;
                     msgLine1El.appendChild(span);
                 });
 
-                // Act 2 Message Line 3: Per-Word 3D Perspective Domino Cascade
-                const m3Text = 'and warm moments with the people who matter most.';
+                // Act 2 Message Line 3: 3D Perspective Domino Cascade
+                const m3Words = [
+                    { word: 'and', gold: false },
+                    { word: 'warm', gold: true },
+                    { word: 'moments', gold: true },
+                    { word: 'with', gold: false },
+                    { word: 'the', gold: false },
+                    { word: 'people', gold: false },
+                    { word: 'who', gold: false },
+                    { word: 'matter', gold: true },
+                    { word: 'most.', gold: true }
+                ];
                 msgLine3El.innerHTML = '';
-                m3Text.split(' ').forEach((word, idx) => {
+                m3Words.forEach((item) => {
                     const span = document.createElement('span');
-                    span.className = 'm3-word';
-                    span.textContent = word;
-                    span.style.animationDelay = `${7.1 + idx * 0.15}s`;
+                    span.className = `m3-word${item.gold ? ' m3-gold' : ''}`;
+                    span.textContent = item.word;
                     msgLine3El.appendChild(span);
                 });
 
-                // Act 3 Outro Script: Connected Calligraphic Words (3 distinct entrances)
+                // Act 3 Outro Script: 3 Distinct Cursive Entrances inside Dual-Layer Floaters
                 const outroScriptWords = [
                     { text: 'Warmest', cls: 'osw-sweep' },
                     { text: 'wishes,', cls: 'osw-bloom' },
@@ -1694,33 +1139,438 @@
                 ];
                 outroScriptEl.innerHTML = '';
                 outroScriptWords.forEach((item) => {
+                    const floatWrap = document.createElement('span');
+                    floatWrap.className = 'outro-script-float';
+
                     const wordSpan = document.createElement('span');
                     wordSpan.className = `outro-script-word ${item.cls}`;
                     wordSpan.textContent = item.text;
-                    outroScriptEl.appendChild(wordSpan);
+
+                    floatWrap.appendChild(wordSpan);
+                    outroScriptEl.appendChild(floatWrap);
                 });
 
-                // Act 3 Outro Tagline: 11 Per-Word Varied Starlight Choreographies
-                const outroTagPresets = [
-                    { word: 'May', cls: 'ow-star-drop' },
-                    { word: 'the', cls: 'ow-float-rise' },
-                    { word: 'coming', cls: 'ow-swivel-3d' },
-                    { word: 'year', cls: 'ow-flip-up' },
-                    { word: 'be', cls: 'ow-diag-drift' },
-                    { word: 'gentle,', cls: 'ow-skew-glide' },
-                    { word: 'bright,', cls: 'ow-gold-glow' },
-                    { word: 'and', cls: 'ow-float-rise' },
-                    { word: 'kind', cls: 'ow-gold-glow' },
-                    { word: 'to', cls: 'ow-swivel-3d' },
-                    { word: 'you.', cls: 'ow-flip-up' }
+                // Act 3 Outro Closing Line 1: Feather Parachute Drift from Top
+                const outroLine1Words = ['May', 'the', 'coming', 'year', 'be', 'gentle,'];
+                outroTagline1El.innerHTML = '';
+                outroLine1Words.forEach((word) => {
+                    const span = document.createElement('span');
+                    span.className = 'outro-tag-word ot-feather';
+                    span.textContent = word;
+                    outroTagline1El.appendChild(span);
+                });
+
+                // Act 3 Outro Closing Line 2: Golden Starburst Bounce + Wide Tracking Settle
+                const outroLine2Phrases = [
+                    { word: 'bright,', cls: 'ot-starburst' },
+                    { word: 'and', cls: 'ot-bounce' },
+                    { word: 'kind', cls: 'ot-starburst' },
+                    { word: 'to', cls: 'ot-tracking' },
+                    { word: 'you.', cls: 'ot-tracking' }
                 ];
-                outroTaglineEl.innerHTML = '';
-                outroTagPresets.forEach((item, idx) => {
+                outroTagline2El.innerHTML = '';
+                outroLine2Phrases.forEach((item) => {
                     const span = document.createElement('span');
                     span.className = `outro-tag-word ${item.cls}`;
                     span.textContent = item.word;
-                    span.style.animationDelay = `${2.65 + idx * 0.16}s`;
-                    outroTaglineEl.appendChild(span);
+                    outroTagline2El.appendChild(span);
+                });
+            }
+
+            function clearTrackedAnimations() {
+                for (let i = 0; i < activeAnimations.length; i++) {
+                    try {
+                        activeAnimations[i].cancel();
+                    } catch (e) {}
+                }
+                activeAnimations = [];
+            }
+
+            function runWAAPI(el, keyframes, options) {
+                if (!el) return null;
+                if (typeof el.animate !== 'function') {
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                    return null;
+                }
+                const anim = el.animate(keyframes, Object.assign({ fill: 'both' }, options));
+                activeAnimations.push(anim);
+                return anim;
+            }
+
+            function playIntroInAnimations() {
+                clearTrackedAnimations();
+                const easeOut = 'cubic-bezier(0.22, 1, 0.36, 1)';
+                const expoOut = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+                runWAAPI(document.getElementById('introOrnament'), [
+                    { opacity: 0, transform: 'scale3d(0.2, 0.2, 1) rotate(-180deg)' },
+                    { opacity: 1, transform: 'scale3d(1.12, 1.12, 1) rotate(10deg)', offset: 0.72 },
+                    { opacity: 1, transform: 'scale3d(1, 1, 1) rotate(0deg)' }
+                ], { duration: 1350, delay: 100, easing: easeOut });
+
+                runWAAPI(document.getElementById('introStarPath'), [
+                    { strokeDashoffset: 220 },
+                    { strokeDashoffset: 0 }
+                ], { duration: 1450, delay: 200, easing: easeOut });
+
+                runWAAPI(document.getElementById('introRingPath'), [
+                    { strokeDashoffset: 180 },
+                    { strokeDashoffset: 0 }
+                ], { duration: 1450, delay: 350, easing: easeOut });
+
+                // Sentence 1: Wide Cinematic Tracking Contraction + Horizontal Glide
+                runWAAPI(document.getElementById('introSentence1'), [
+                    { opacity: 0, letterSpacing: '0.35em', transform: 'translate3d(-44px, 0, 0)' },
+                    { opacity: 1, letterSpacing: '0.2em', transform: 'translate3d(-14px, 0, 0)', offset: 0.35 },
+                    { opacity: 1, letterSpacing: '0.015em', transform: 'translate3d(0, 0, 0)' }
+                ], { duration: 1850, delay: 550, easing: expoOut });
+
+                runWAAPI(document.getElementById('introDivider'), [
+                    { opacity: 0, transform: 'scale3d(0, 1, 1)' },
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' }
+                ], { duration: 1200, delay: 1850, easing: easeOut });
+
+                // Line 2 ("here is a small wish,"): 3D Hinged Signboard Flip-Down per Word
+                introLine2El.querySelectorAll('.intro-hinge-word').forEach((wordEl, idx) => {
+                    runWAAPI(wordEl, [
+                        { opacity: 0, transform: 'rotateX(-95deg) translate3d(0, -18px, 0)' },
+                        { opacity: 1, transform: 'rotateX(14deg) translate3d(0, 2px, 0)', offset: 0.62 },
+                        { opacity: 1, transform: 'rotateX(-5deg) translate3d(0, 0, 0)', offset: 0.82 },
+                        { opacity: 1, transform: 'rotateX(0deg) translate3d(0, 0, 0)' }
+                    ], { duration: 1200, delay: 2300 + idx * 210, easing: easeOut });
+                });
+
+                // Line 3 ("straight from"): Elastic Rubber-Band Pop
+                introLine3El.querySelectorAll('.intro-pop-word').forEach((wordEl, idx) => {
+                    runWAAPI(wordEl, [
+                        { opacity: 0, transform: 'scale3d(0.25, 0.25, 1) rotate(-12deg)' },
+                        { opacity: 1, transform: 'scale3d(1.24, 0.84, 1) rotate(6deg)', offset: 0.52 },
+                        { opacity: 1, transform: 'scale3d(0.92, 1.08, 1) rotate(-3deg)', offset: 0.76 },
+                        { opacity: 1, transform: 'scale3d(1, 1, 1) rotate(0deg)' }
+                    ], { duration: 1150, delay: 3650 + idx * 240, easing: easeOut });
+                });
+
+                // Line 3 ("the heart."): Large Calligraphic Heartbeat Pulse + Self-Drawing Underline
+                runWAAPI(document.getElementById('introHeartAccent'), [
+                    { opacity: 0, transform: 'scale3d(0.3, 0.3, 1) rotate(-10deg)' },
+                    { opacity: 1, transform: 'scale3d(1.18, 1.18, 1) rotate(2deg)', offset: 0.5 },
+                    { opacity: 1, transform: 'scale3d(0.95, 0.95, 1) rotate(0deg)', offset: 0.68 },
+                    { opacity: 1, transform: 'scale3d(1.08, 1.08, 1)', offset: 0.84 },
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' }
+                ], { duration: 1550, delay: 4250, easing: easeOut });
+
+                runWAAPI(document.getElementById('introHeartPath'), [
+                    { strokeDashoffset: 220 },
+                    { strokeDashoffset: 0 }
+                ], { duration: 1200, delay: 4700, easing: easeOut });
+            }
+
+            function playIntroOutAnimations() {
+                clearTrackedAnimations();
+                const easeIn = 'cubic-bezier(0.4, 0, 0.2, 1)';
+
+                runWAAPI(document.getElementById('introOrnament'), [
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                    { opacity: 0, transform: 'translate3d(0, -24px, 0)' }
+                ], { duration: 950, easing: easeIn });
+
+                runWAAPI(document.getElementById('introSentence1'), [
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                    { opacity: 0, transform: 'translate3d(-48px, -10px, 0)' }
+                ], { duration: 950, easing: easeIn });
+
+                runWAAPI(document.getElementById('introDivider'), [
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' },
+                    { opacity: 0, transform: 'scale3d(0, 1, 1)' }
+                ], { duration: 850, easing: easeIn });
+
+                runWAAPI(introLine2El, [
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                    { opacity: 0, transform: 'translate3d(48px, -10px, 0)' }
+                ], { duration: 950, delay: 70, easing: easeIn });
+
+                runWAAPI(introLine3El, [
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' },
+                    { opacity: 0, transform: 'scale3d(0.86, 0.86, 1) translate3d(0, 14px, 0)' }
+                ], { duration: 950, delay: 140, easing: easeIn });
+            }
+
+            function playMainInAnimations() {
+                clearTrackedAnimations();
+                const easeOut = 'cubic-bezier(0.22, 1, 0.36, 1)';
+                const expoOut = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+                // "Merry": High-Amplitude Pendulum Drop & Squash-Bounce per Letter
+                mainTitleEl.querySelectorAll('.word-merry .kinetic-char').forEach((charEl, idx) => {
+                    runWAAPI(charEl, [
+                        { opacity: 0, transform: 'translate3d(0, -54px, 0) rotate(-26deg) scale3d(0.8, 1.25, 1)' },
+                        { opacity: 1, transform: 'translate3d(0, 7px, 0) rotate(10deg) scale3d(1.08, 0.92, 1)', offset: 0.52 },
+                        { opacity: 1, transform: 'translate3d(0, -3px, 0) rotate(-4deg) scale3d(0.98, 1.02, 1)', offset: 0.76 },
+                        { opacity: 1, transform: 'translate3d(0, 0, 0) rotate(0deg) scale3d(1, 1, 1)' }
+                    ], { duration: 1250, delay: 180 + idx * 140, easing: easeOut });
+                });
+
+                // "Christmas": Rolling Wave Arc & 3D Swivel per Letter
+                mainTitleEl.querySelectorAll('.word-christmas .kinetic-char').forEach((charEl, idx) => {
+                    runWAAPI(charEl, [
+                        { opacity: 0, transform: 'translate3d(-26px, 38px, 0) rotateY(-80deg) rotate(16deg) scale3d(0.75, 0.75, 1)' },
+                        { opacity: 1, transform: 'translate3d(3px, -8px, 0) rotateY(8deg) rotate(-4deg) scale3d(1.06, 1.06, 1)', offset: 0.62 },
+                        { opacity: 1, transform: 'translate3d(0, 0, 0) rotateY(0deg) rotate(0deg) scale3d(1, 1, 1)' }
+                    ], { duration: 1200, delay: 980 + idx * 110, easing: easeOut });
+                });
+
+                // Year 2026: 4-Digit Mechanical Split-Flap Odometer
+                runWAAPI(document.getElementById('yearLineLeft'), [
+                    { opacity: 0, transform: 'scale3d(0, 1, 1)' },
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' }
+                ], { duration: 1150, delay: 1950, easing: easeOut });
+
+                runWAAPI(document.getElementById('yearLineRight'), [
+                    { opacity: 0, transform: 'scale3d(0, 1, 1)' },
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' }
+                ], { duration: 1150, delay: 1950, easing: easeOut });
+
+                const yearDigits = document.querySelectorAll('#yearDigits .year-digit');
+                const digitKeyframes = [
+                    [
+                        { opacity: 0, transform: 'translate3d(0, 125%, 0)' },
+                        { opacity: 1, transform: 'translate3d(0, 0%, 0)' }
+                    ],
+                    [
+                        { opacity: 0, transform: 'rotateY(-95deg) scale3d(0.75, 0.75, 1)' },
+                        { opacity: 1, transform: 'rotateY(0deg) scale3d(1, 1, 1)' }
+                    ],
+                    [
+                        { opacity: 0, transform: 'translate3d(0, -125%, 0)' },
+                        { opacity: 1, transform: 'translate3d(0, 0%, 0)' }
+                    ],
+                    [
+                        { opacity: 0, transform: 'scale3d(2.2, 2.2, 1) rotate(-18deg)' },
+                        { opacity: 1, transform: 'scale3d(0.92, 0.92, 1) rotate(3deg)', offset: 0.72 },
+                        { opacity: 1, transform: 'scale3d(1, 1, 1) rotate(0deg)' }
+                    ]
+                ];
+
+                yearDigits.forEach((digitEl, idx) => {
+                    runWAAPI(digitEl, digitKeyframes[idx], {
+                        duration: 1050,
+                        delay: 2200 + idx * 180,
+                        easing: easeOut
+                    });
+                });
+
+                // Message Line 1: Crisp Typewriter Staccato Pop per Word
+                msgLine1El.querySelectorAll('.m1-word').forEach((wordEl, idx) => {
+                    runWAAPI(wordEl, [
+                        { opacity: 0, transform: 'translate3d(0, 22px, 0) scale3d(0.55, 0.55, 1)' },
+                        { opacity: 1, transform: 'translate3d(0, -4px, 0) scale3d(1.08, 1.08, 1)', offset: 0.68 },
+                        { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' }
+                    ], { duration: 850, delay: 3300 + idx * 200, easing: easeOut });
+                });
+
+                // Message Line 2: Center-Outward Split Reveal + Self-Drawing Underline
+                runWAAPI(document.getElementById('m2Left'), [
+                    { opacity: 0, transform: 'translate3d(42px, 12px, 0) scale3d(0.88, 0.88, 1)' },
+                    { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' }
+                ], { duration: 1350, delay: 5050, easing: expoOut });
+
+                runWAAPI(document.getElementById('m2Right'), [
+                    { opacity: 0, transform: 'translate3d(-42px, 12px, 0) scale3d(0.88, 0.88, 1)' },
+                    { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' }
+                ], { duration: 1450, delay: 5600, easing: expoOut });
+
+                runWAAPI(document.getElementById('highlightUnderlinePath'), [
+                    { strokeDashoffset: 240 },
+                    { strokeDashoffset: 0 }
+                ], { duration: 1350, delay: 6250, easing: easeOut });
+
+                // Message Line 3: 3D Perspective Domino Stand-Up Cascade
+                msgLine3El.querySelectorAll('.m3-word').forEach((wordEl, idx) => {
+                    runWAAPI(wordEl, [
+                        { opacity: 0, transform: 'rotateX(-88deg) translate3d(0, 26px, 0)' },
+                        { opacity: 1, transform: 'rotateX(10deg) translate3d(0, -2px, 0)', offset: 0.72 },
+                        { opacity: 1, transform: 'rotateX(0deg) translate3d(0, 0, 0)' }
+                    ], { duration: 1150, delay: 7000 + idx * 180, easing: easeOut });
+                });
+            }
+
+            function playMainHoldWave() {
+                mainTitleEl.querySelectorAll('.kinetic-char').forEach((charEl, idx) => {
+                    runWAAPI(charEl, [
+                        { transform: 'translate3d(0, 0, 0)' },
+                        { transform: 'translate3d(0, -5px, 0)', offset: 0.5 },
+                        { transform: 'translate3d(0, 0, 0)' }
+                    ], {
+                        duration: 3400,
+                        delay: idx * 130,
+                        iterations: Infinity,
+                        easing: 'ease-in-out'
+                    });
+                });
+            }
+
+            function playMainOutAnimations() {
+                clearTrackedAnimations();
+                const easeIn = 'cubic-bezier(0.4, 0, 0.2, 1)';
+
+                mainTitleEl.querySelectorAll('.kinetic-char').forEach((charEl, idx) => {
+                    runWAAPI(charEl, [
+                        { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' },
+                        { opacity: 0, transform: 'translate3d(0, -28px, 0) scale3d(0.92, 0.92, 1)' }
+                    ], { duration: 1050, delay: idx * 45, easing: easeIn });
+                });
+
+                runWAAPI(yearWrapperEl, [
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' },
+                    { opacity: 0, transform: 'scale3d(0.65, 0.65, 1) translate3d(0, -16px, 0)' }
+                ], { duration: 950, delay: 100, easing: easeIn });
+
+                runWAAPI(msgLine1El, [
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                    { opacity: 0, transform: 'translate3d(-48px, -12px, 0)' }
+                ], { duration: 1150, delay: 0, easing: easeIn });
+
+                runWAAPI(document.getElementById('msgLine2'), [
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' },
+                    { opacity: 0, transform: 'scale3d(0.86, 0.86, 1)' }
+                ], { duration: 1150, delay: 140, easing: easeIn });
+
+                runWAAPI(msgLine3El, [
+                    { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                    { opacity: 0, transform: 'translate3d(48px, -12px, 0)' }
+                ], { duration: 1150, delay: 280, easing: easeIn });
+            }
+
+            function playOutroInAnimations() {
+                clearTrackedAnimations();
+                const easeOut = 'cubic-bezier(0.22, 1, 0.36, 1)';
+                const expoOut = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+                runWAAPI(document.getElementById('outroStarSvg'), [
+                    { opacity: 0, transform: 'scale3d(0.2, 0.2, 1) rotate(-180deg)' },
+                    { opacity: 1, transform: 'scale3d(1.12, 1.12, 1) rotate(10deg)', offset: 0.72 },
+                    { opacity: 1, transform: 'scale3d(1, 1, 1) rotate(0deg)' }
+                ], { duration: 1400, delay: 150, easing: easeOut });
+
+                runWAAPI(document.getElementById('outroStarPath'), [
+                    { strokeDashoffset: 160 },
+                    { strokeDashoffset: 0 }
+                ], { duration: 1400, delay: 250, easing: easeOut });
+
+                runWAAPI(document.getElementById('outroFlourishSvg'), [
+                    { opacity: 0 },
+                    { opacity: 1 }
+                ], { duration: 800, delay: 300, easing: easeOut });
+
+                runWAAPI(document.getElementById('outroFlourishPath'), [
+                    { strokeDashoffset: 260 },
+                    { strokeDashoffset: 0 }
+                ], { duration: 1500, delay: 350, easing: easeOut });
+
+                // Cursive Script ("Warmest wishes, always"): 3 Distinct Entrances + Ambient Starlight Float
+                const scriptWordEls = outroScriptEl.querySelectorAll('.outro-script-word');
+                const floatWrapEls = outroScriptEl.querySelectorAll('.outro-script-float');
+
+                if (scriptWordEls[0]) {
+                    runWAAPI(scriptWordEls[0], [
+                        { opacity: 0, transform: 'translate3d(-55px, 34px, 0) rotate(-14deg) scale3d(0.8, 0.8, 1)' },
+                        { opacity: 1, transform: 'translate3d(0, 0, 0) rotate(0deg) scale3d(1, 1, 1)' }
+                    ], { duration: 1300, delay: 550, easing: expoOut });
+                }
+
+                if (scriptWordEls[1]) {
+                    runWAAPI(scriptWordEls[1], [
+                        { opacity: 0, transform: 'scale3d(0.32, 0.32, 1) translate3d(0, 22px, 0)' },
+                        { opacity: 1, transform: 'scale3d(1.12, 1.12, 1) translate3d(0, -3px, 0)', offset: 0.68 },
+                        { opacity: 1, transform: 'scale3d(1, 1, 1) translate3d(0, 0, 0)' }
+                    ], { duration: 1250, delay: 950, easing: easeOut });
+                }
+
+                if (scriptWordEls[2]) {
+                    runWAAPI(scriptWordEls[2], [
+                        { opacity: 0, transform: 'translate3d(55px, 24px, 0) skewX(-20deg)' },
+                        { opacity: 1, transform: 'translate3d(0, 0, 0) skewX(0deg)' }
+                    ], { duration: 1300, delay: 1350, easing: expoOut });
+                }
+
+                floatWrapEls.forEach((fw, idx) => {
+                    runWAAPI(fw, [
+                        { transform: 'translate3d(0, 0, 0)' },
+                        { transform: 'translate3d(0, -6px, 0)', offset: 0.5 },
+                        { transform: 'translate3d(0, 0, 0)' }
+                    ], {
+                        duration: 4200,
+                        delay: 2000 + idx * 450,
+                        iterations: Infinity,
+                        easing: 'ease-in-out'
+                    });
+                });
+
+                runWAAPI(document.getElementById('outroDivider'), [
+                    { opacity: 0, transform: 'scale3d(0, 1, 1)' },
+                    { opacity: 1, transform: 'scale3d(1, 1, 1)' }
+                ], { duration: 1250, delay: 1750, easing: easeOut });
+
+                // Closing Line 1 ("May the coming year be gentle,"): Feather Parachute Drift
+                outroTagline1El.querySelectorAll('.outro-tag-word').forEach((wordEl, idx) => {
+                    runWAAPI(wordEl, [
+                        { opacity: 0, transform: 'translate3d(-14px, -32px, 0) rotate(-10deg)' },
+                        { opacity: 1, transform: 'translate3d(6px, 3px, 0) rotate(4deg)', offset: 0.65 },
+                        { opacity: 1, transform: 'translate3d(0, 0, 0) rotate(0deg)' }
+                    ], { duration: 1450, delay: 2250 + idx * 220, easing: easeOut });
+                });
+
+                // Closing Line 2 ("bright, and kind to you."): Golden Starburst Bounce + Tracking Settle
+                const line2Words = outroTagline2El.querySelectorAll('.outro-tag-word');
+                const line2Configs = [
+                    {
+                        delay: 3900, duration: 1350, easing: easeOut,
+                        kf: [
+                            { opacity: 0, transform: 'scale3d(0.25, 0.25, 1) rotate(-12deg)' },
+                            { opacity: 1, transform: 'scale3d(1.24, 0.84, 1) rotate(6deg)', offset: 0.52 },
+                            { opacity: 1, transform: 'scale3d(0.92, 1.08, 1) rotate(-3deg)', offset: 0.74 },
+                            { opacity: 1, transform: 'scale3d(1, 1, 1) rotate(0deg)' }
+                        ]
+                    },
+                    {
+                        delay: 4300, duration: 1250, easing: easeOut,
+                        kf: [
+                            { opacity: 0, transform: 'translate3d(0, 34px, 0) scale3d(0.82, 0.82, 1)' },
+                            { opacity: 1, transform: 'translate3d(0, -6px, 0) scale3d(1.06, 1.06, 1)', offset: 0.66 },
+                            { opacity: 1, transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)' }
+                        ]
+                    },
+                    {
+                        delay: 4600, duration: 1350, easing: easeOut,
+                        kf: [
+                            { opacity: 0, transform: 'scale3d(0.25, 0.25, 1) rotate(-12deg)' },
+                            { opacity: 1, transform: 'scale3d(1.24, 0.84, 1) rotate(6deg)', offset: 0.52 },
+                            { opacity: 1, transform: 'scale3d(0.92, 1.08, 1) rotate(-3deg)', offset: 0.74 },
+                            { opacity: 1, transform: 'scale3d(1, 1, 1) rotate(0deg)' }
+                        ]
+                    },
+                    {
+                        delay: 5050, duration: 1450, easing: expoOut,
+                        kf: [
+                            { opacity: 0, letterSpacing: '0.32em', transform: 'translate3d(-30px, 0, 0)' },
+                            { opacity: 1, letterSpacing: '0.015em', transform: 'translate3d(0, 0, 0)' }
+                        ]
+                    },
+                    {
+                        delay: 5250, duration: 1450, easing: expoOut,
+                        kf: [
+                            { opacity: 0, letterSpacing: '0.32em', transform: 'translate3d(-30px, 0, 0)' },
+                            { opacity: 1, letterSpacing: '0.015em', transform: 'translate3d(0, 0, 0)' }
+                        ]
+                    }
+                ];
+
+                line2Words.forEach((wordEl, idx) => {
+                    const cfg = line2Configs[idx];
+                    if (cfg) {
+                        runWAAPI(wordEl, cfg.kf, { duration: cfg.duration, delay: cfg.delay, easing: cfg.easing });
+                    }
                 });
             }
 
@@ -1728,44 +1578,41 @@
                 if (state.stage === newStage) return;
                 state.stage = newStage;
 
-                actIntro.className = 'motion-act';
-                actMain.className = 'motion-act';
-                actOutro.className = 'motion-act';
+                actIntro.classList.remove('active');
+                actMain.classList.remove('active');
+                actOutro.classList.remove('active');
 
                 if (newStage === 'intro-in') {
-                    actIntro.classList.add('active', 'intro-in');
+                    actIntro.classList.add('active');
+                    playIntroInAnimations();
                 } else if (newStage === 'intro-out') {
-                    actIntro.classList.add('active', 'intro-out');
+                    actIntro.classList.add('active');
+                    playIntroOutAnimations();
                 } else if (newStage === 'main-in') {
-                    actMain.classList.add('active', 'main-in');
-                    document.querySelectorAll('#mainTitle .kinetic-char').forEach((el) => {
-                        el.style.animationDelay = el.dataset.delayIn;
-                    });
+                    actMain.classList.add('active');
+                    playMainInAnimations();
                 } else if (newStage === 'main-hold') {
-                    actMain.classList.add('active', 'main-hold');
-                    document.querySelectorAll('#mainTitle .kinetic-char').forEach((el) => {
-                        el.style.animationDelay = el.dataset.delayWave;
-                    });
+                    actMain.classList.add('active');
+                    playMainHoldWave();
                 } else if (newStage === 'main-out') {
-                    actMain.classList.add('active', 'main-out');
-                    document.querySelectorAll('#mainTitle .kinetic-char').forEach((el) => {
-                        el.style.animationDelay = el.dataset.delayOut;
-                    });
+                    actMain.classList.add('active');
+                    playMainOutAnimations();
                 } else if (newStage === 'outro-in') {
-                    actOutro.classList.add('active', 'outro-in');
-                } else if (newStage === 'outro-hold') {
-                    actOutro.classList.add('active', 'outro-hold');
+                    actOutro.classList.add('active');
+                    playOutroInAnimations();
                 }
             }
 
             function restartCardExperience() {
+                clearTrackedAnimations();
                 state.timelineStart = performance.now();
                 state.outroNightProgress = 0;
                 state.lastSkyQuantized = -1;
                 santaFlight.x = width + 180;
                 stardustTrail = [];
+                shootingStars = [];
+                state.stage = '';
 
-                void actIntro.offsetWidth;
                 setStage('intro-in');
             }
 
@@ -1778,29 +1625,26 @@
                 if (elapsedSec < 9.2) {
                     setStage('intro-in');
                     state.outroNightProgress = 0;
-                } else if (elapsedSec < 11.4) {
+                } else if (elapsedSec < 10.6) {
                     setStage('intro-out');
                     state.outroNightProgress = 0;
-                } else if (elapsedSec < 21.4) {
+                } else if (elapsedSec < 20.8) {
                     setStage('main-in');
                     state.outroNightProgress = 0;
-                } else if (elapsedSec < 32.0) {
+                } else if (elapsedSec < 26.2) {
                     setStage('main-hold');
                     state.outroNightProgress = 0;
-                } else if (elapsedSec < 34.4) {
+                } else if (elapsedSec < 27.8) {
                     setStage('main-out');
-                    state.outroNightProgress = (elapsedSec - 32.0) / 6.2;
-                } else if (elapsedSec < 40.8) {
-                    setStage('outro-in');
-                    state.outroNightProgress = Math.min(1, (elapsedSec - 32.0) / 6.2);
+                    state.outroNightProgress = Math.min(1, (elapsedSec - 26.2) / 3.2);
                 } else {
-                    setStage('outro-hold');
-                    state.outroNightProgress = 1;
+                    setStage('outro-in');
+                    state.outroNightProgress = Math.min(1, (elapsedSec - 26.2) / 3.2);
                 }
             }
 
             /* ------------------------------------------------------------------------
-               5. HIGH-FPS BATCHED 2D CANVAS RENDERERS
+               5. HIGH-FPS BATCHED 2D CANVAS RENDERERS (INCLUDING STARRY NIGHT OUTRO)
                ------------------------------------------------------------------------ */
             function addStarSubpath(cx, cy, outerR, innerR) {
                 ctx.moveTo(cx, cy - outerR);
@@ -1820,9 +1664,9 @@
 
                 if (quantized !== state.lastSkyQuantized || !state.cachedSkyGrad) {
                     state.lastSkyQuantized = quantized;
-                    const topColor = lerpColor([84, 9, 16], [5, 10, 24], t);
-                    const midColor = lerpColor([124, 17, 27], [12, 23, 50], t);
-                    const botColor = lerpColor([154, 24, 36], [22, 39, 76], t);
+                    const topColor = lerpColor([84, 9, 16], [3, 7, 20], t);
+                    const midColor = lerpColor([124, 17, 27], [10, 21, 51], t);
+                    const botColor = lerpColor([154, 24, 36], [21, 40, 86], t);
 
                     const grad = ctx.createLinearGradient(0, 0, 0, height);
                     grad.addColorStop(0, topColor);
@@ -1835,42 +1679,87 @@
                 ctx.fillRect(0, 0, width, height);
 
                 if (t > 0.02) {
-                    ctx.fillStyle = `rgba(255, 255, 255, ${(t * 0.85).toFixed(3)})`;
+                    // 1. Soft Milky Way / Celestial Nebula Diagonal Glow
+                    ctx.save();
+                    ctx.globalAlpha = t * 0.28;
+                    const nebulaGrad = ctx.createRadialGradient(
+                        width * 0.5, height * 0.34, width * 0.05,
+                        width * 0.5, height * 0.34, Math.max(width, height) * 0.65
+                    );
+                    nebulaGrad.addColorStop(0, 'rgba(147, 197, 253, 0.42)');
+                    nebulaGrad.addColorStop(0.5, 'rgba(99, 102, 241, 0.16)');
+                    nebulaGrad.addColorStop(1, 'rgba(3, 7, 20, 0)');
+                    ctx.fillStyle = nebulaGrad;
+                    ctx.fillRect(0, 0, width, height * 0.86);
+                    ctx.restore();
+
+                    // 2. Luminous Crescent Moon & Soft Halo in Upper Right Sky
+                    const moonX = width * (isMobile ? 0.82 : 0.84);
+                    const moonY = height * (isMobile ? 0.11 : 0.14) + (1 - t) * 28;
+                    const moonR = isMobile ? 16 : 22;
+
+                    ctx.save();
+                    ctx.globalAlpha = t * 0.95;
+                    const moonHalo = ctx.createRadialGradient(moonX, moonY, moonR * 0.3, moonX, moonY, moonR * 4.2);
+                    moonHalo.addColorStop(0, 'rgba(254, 249, 195, 0.38)');
+                    moonHalo.addColorStop(0.5, 'rgba(254, 240, 138, 0.12)');
+                    moonHalo.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                    ctx.fillStyle = moonHalo;
+                    ctx.beginPath();
+                    ctx.arc(moonX, moonY, moonR * 4.2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Crescent shape using layered circles
+                    ctx.fillStyle = '#fef9c3';
+                    ctx.beginPath();
+                    ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = lerpColor([84, 9, 16], [5, 11, 28], t);
+                    ctx.beginPath();
+                    ctx.arc(moonX - moonR * 0.36, moonY - moonR * 0.18, moonR * 0.88, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // 3. Crisp Ice-White Starfield (Batched)
+                    ctx.fillStyle = `rgba(255, 255, 255, ${(t * 0.95).toFixed(3)})`;
                     ctx.beginPath();
                     for (let i = 0; i < nightStars.length; i++) {
                         const s = nightStars[i];
                         if (s.isGold) continue;
-                        const twinkle = 0.45 + 0.55 * Math.sin(tick * s.twinkleSpeed + s.phase);
+                        const twinkle = 0.55 + 0.45 * Math.sin(tick * s.twinkleSpeed + s.phase);
                         const r = s.radius * twinkle;
                         ctx.moveTo(s.x + r, s.y);
                         ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
-                        if (s.isBright && twinkle > 0.72) {
-                            addStarSubpath(s.x, s.y, s.radius * 3.0, s.radius * 0.55);
+                        if (s.isBright && twinkle > 0.68) {
+                            addStarSubpath(s.x, s.y, s.radius * 3.4, s.radius * 0.6);
                         }
                     }
                     ctx.fill();
 
-                    ctx.fillStyle = `rgba(254, 249, 195, ${(t * 0.92).toFixed(3)})`;
+                    // 4. Warm Golden Twinkling Stars (Batched)
+                    ctx.fillStyle = `rgba(254, 249, 195, ${(t * 0.98).toFixed(3)})`;
                     ctx.beginPath();
                     for (let i = 0; i < nightStars.length; i++) {
                         const s = nightStars[i];
                         if (!s.isGold) continue;
-                        const twinkle = 0.45 + 0.55 * Math.sin(tick * s.twinkleSpeed + s.phase);
+                        const twinkle = 0.55 + 0.45 * Math.sin(tick * s.twinkleSpeed + s.phase);
                         const r = s.radius * twinkle;
                         ctx.moveTo(s.x + r, s.y);
                         ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
-                        if (s.isBright && twinkle > 0.72) {
-                            addStarSubpath(s.x, s.y, s.radius * 3.1, s.radius * 0.55);
+                        if (s.isBright && twinkle > 0.68) {
+                            addStarSubpath(s.x, s.y, s.radius * 3.6, s.radius * 0.65);
                         }
                     }
                     ctx.fill();
 
-                    if (t > 0.65 && Math.random() < 0.007 && shootingStars.length < 2) {
+                    // 5. Frequent Graceful Shooting Stars across the Starry Sky
+                    if (t > 0.35 && Math.random() < 0.018 && shootingStars.length < 3) {
                         shootingStars.push({
-                            x: width * (0.25 + Math.random() * 0.65),
-                            y: height * (0.06 + Math.random() * 0.22),
-                            vx: -(5.5 + Math.random() * 3.5),
-                            vy: 2.2 + Math.random() * 1.6,
+                            x: width * (0.25 + Math.random() * 0.7),
+                            y: height * (0.05 + Math.random() * 0.25),
+                            vx: -(6.0 + Math.random() * 4.0),
+                            vy: 2.3 + Math.random() * 1.8,
                             life: 1.0
                         });
                     }
@@ -1879,25 +1768,30 @@
                         const st = shootingStars[i];
                         st.x += st.vx;
                         st.y += st.vy;
-                        st.life -= 0.022;
+                        st.life -= 0.02;
 
                         if (st.life <= 0) {
                             shootingStars.splice(i, 1);
                             continue;
                         }
 
-                        ctx.strokeStyle = `rgba(255, 253, 240, ${(st.life * t * 0.85).toFixed(3)})`;
-                        ctx.lineWidth = 1.8;
+                        ctx.strokeStyle = `rgba(255, 253, 240, ${(st.life * t * 0.92).toFixed(3)})`;
+                        ctx.lineWidth = 2.0;
                         ctx.beginPath();
                         ctx.moveTo(st.x, st.y);
-                        ctx.lineTo(st.x - st.vx * 12, st.y - st.vy * 12);
+                        ctx.lineTo(st.x - st.vx * 14, st.y - st.vy * 14);
                         ctx.stroke();
+
+                        ctx.fillStyle = `rgba(254, 249, 195, ${(st.life * t).toFixed(3)})`;
+                        ctx.beginPath();
+                        ctx.arc(st.x, st.y, 2.1, 0, Math.PI * 2);
+                        ctx.fill();
                     }
                 }
             }
 
             function drawSnowParticlesBatched(tick, dt) {
-                const nightDim = 1 - state.outroNightProgress * 0.35;
+                const nightDim = 1 - state.outroNightProgress * 0.3;
                 const alphas = [0.42 * nightDim, 0.68 * nightDim, 0.9 * nightDim];
 
                 for (let i = 0; i < snowParticles.length; i++) {
@@ -1943,11 +1837,11 @@
                 const t = state.outroNightProgress;
                 const groundTopY = height * 0.84;
 
-                const backHillColor = lerpColor([104, 13, 22], [11, 20, 42], t);
-                const backTreeColor = lerpColor([92, 11, 19], [9, 17, 36], t);
-                const frontHillColor = lerpColor([154, 24, 36], [16, 29, 58], t);
-                const frontTreeColorA = lerpColor([134, 19, 30], [13, 24, 50], t);
-                const frontTreeColorB = lerpColor([168, 28, 41], [19, 35, 68], t);
+                const backHillColor = lerpColor([104, 13, 22], [9, 17, 38], t);
+                const backTreeColor = lerpColor([92, 11, 19], [7, 14, 32], t);
+                const frontHillColor = lerpColor([154, 24, 36], [14, 26, 54], t);
+                const frontTreeColorA = lerpColor([134, 19, 30], [11, 21, 46], t);
+                const frontTreeColorB = lerpColor([168, 28, 41], [17, 32, 64], t);
 
                 // Back hill
                 ctx.fillStyle = backHillColor;
@@ -2538,7 +2432,7 @@
                 spawnSparkleBurst(clientX, clientY, 14);
 
                 // In Outro, tapping anywhere on the starry sky smoothly replays the card
-                if (state.stage === 'outro-in' || state.stage === 'outro-hold') {
+                if (state.stage === 'outro-in') {
                     ChristmasAudioPlayer.playBoostJingle();
                     spawnSparkleBurst(clientX, clientY, 20);
                     restartCardExperience();
@@ -2577,23 +2471,8 @@
                 restartCardExperience();
             }, { passive: true });
 
-            if (musicToggleEl) {
-                musicToggleEl.addEventListener('pointerdown', (e) => {
-                    e.stopPropagation();
-                });
-                musicToggleEl.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    ChristmasAudioPlayer.toggle();
-                });
-            }
-
             ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'pageshow'].forEach((evtName) => {
-                window.addEventListener(evtName, (e) => {
-                    if (e.target && typeof e.target.closest === 'function' && e.target.closest('#musicToggle')) {
-                        return;
-                    }
-                    ChristmasAudioPlayer.tryAutoPlay();
-                }, { capture: true, passive: true });
+                window.addEventListener(evtName, () => ChristmasAudioPlayer.tryAutoPlay(), { capture: true, passive: true });
             });
 
             document.addEventListener('visibilitychange', () => {
@@ -2631,9 +2510,12 @@
             function initApp() {
                 resizeCanvas();
                 buildKineticTypography();
+                state.timelineStart = performance.now();
                 setStage('intro-in');
-                ChristmasAudioPlayer.init();
                 requestAnimationFrame(animate);
+                window.setTimeout(() => {
+                    ChristmasAudioPlayer.init();
+                }, 60);
             }
 
             if (document.readyState === 'complete' || document.readyState === 'interactive') {
